@@ -158,7 +158,7 @@ def cargo_metadata(cargo, root, offline):
         command.append("--offline")
     try:
         done = subprocess.run(
-            command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8",
             check=False,
         )
     except OSError as error:

@@ -439,8 +439,13 @@ fn the_synthetic_build_writes_the_pinned_bytes() {
         SimTarget::AssettoCorsa,
     );
     PipelineRunner::build_with_source(&req, OsmSource::Demo).expect("escena sintética");
-    let digest = exported_digest(&exported_files(&out));
+    let files = exported_files(&out);
+    let digest = exported_digest(&files);
     let _ = fs::remove_dir_all(&out);
+    // One line per file, to tell which ones changed when two machines disagree.
+    for (name, bytes) in &files {
+        println!("{:016x} {:>10} {name}", fnv1a(0xcbf2_9ce4_8422_2325, bytes), bytes.len());
+    }
     assert_eq!(
         digest, SYNTHETIC_BUILD_DIGEST,
         "la escena sintética ya no escribe los mismos bytes: {digest}"
