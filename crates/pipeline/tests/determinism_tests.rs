@@ -426,11 +426,14 @@ fn no_source_squares_through_the_runtime_pow() {
 /// are asphalt.
 /// And the islands and the asphalt under their ends follow the road between their corners.
 /// And the card of the track links to the page of the project, now at terracorsa.org.
-const SYNTHETIC_BUILD_DIGEST: &str = "67dffbb6508069ad";
+/// And the scene is built with an empty cache, without the photo textures a machine may hold.
+const SYNTHETIC_BUILD_DIGEST: &str = "2c52df24ed92faf1";
 #[test]
 fn the_synthetic_build_writes_the_pinned_bytes() {
     let out = out_dir("pinned");
-    let req = PipelineRunner::demo_request(
+    // A cache of its own, empty: with the photo textures of the machine the scene is another one.
+    let cache = out_dir("pinned-cache");
+    let mut req = PipelineRunner::demo_request(
         out.clone(),
         "rally",
         ResourceProfile::Medium,
@@ -438,10 +441,12 @@ fn the_synthetic_build_writes_the_pinned_bytes() {
         false,
         SimTarget::AssettoCorsa,
     );
+    req.cache_dir = Some(cache.clone());
     PipelineRunner::build_with_source(&req, OsmSource::Demo).expect("escena sintética");
     let files = exported_files(&out);
     let digest = exported_digest(&files);
     let _ = fs::remove_dir_all(&out);
+    let _ = fs::remove_dir_all(&cache);
     // One line per file, to tell which ones changed when two machines disagree.
     for (name, bytes) in &files {
         println!("{:016x} {:>10} {name}", fnv1a(0xcbf2_9ce4_8422_2325, bytes), bytes.len());
