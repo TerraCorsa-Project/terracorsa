@@ -1,0 +1,19 @@
+[package]
+name = "terracorsa-road-solver"
+version.workspace = true
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Road graph topology, track mode solver, Conjugate Gradient vertical profile solver, 3D mesh & AI spline generator for TerraCorsa"
+
+[dependencies]
+# Polygon offsetting and boolean union for the planar surface map (MIT).
+i_overlay = "9.2"
+# Constrained Delaunay triangulation of the ground (MIT/Apache-2.0).
+spade = "2.15"
+# The bands of the plan are independent outlines, and the mesh pass has per-chunk work that does
+# not depend on its neighbour: both are laid out on a work-stealing pool.
+rayon = "1"
+
+[dev-dependencies]
+# The ground check of the audit command is what these tests measure the ground with.
+terracorsa-pipeline = { path = "../pipeline" }

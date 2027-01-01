@@ -1,0 +1,74 @@
+# Spain — IGN / CNIG (PNOA + MDT05)
+schema = 1
+id = "spain-ign"
+name = "IGN España (MDT05 / PNOA / Catastro)"
+country = "ES"
+region_label = "España"
+priority = 100
+
+[coverage]
+kind = "country"
+iso = "ES"
+# Iberian Peninsula + Balearic Islands + Ceuta/Melilla, excluding French Pyrenees / Roussillon
+bbox = [35.8, -9.4, 43.85, 4.4]
+extra_bboxes = [
+    [27.5, -18.3, 29.5, -13.3],
+]
+exclude_bboxes = [
+    [42.85, 0.8, 43.85, 4.4],
+    [43.4, -1.78, 43.85, 4.4],
+    # Portugal: boxes that stay on its side of the frontier. The service answers zeros there.
+    [36.9, -9.6, 39.0, -7.55],
+    [39.0, -9.6, 39.7, -7.6],
+    [39.7, -9.6, 41.75, -7.2],
+]
+
+[[capability]]
+kind = "ortho"
+protocol = "wms"
+url = "https://www.ign.es/wms-inspire/pnoa-ma"
+layer = "OI.OrthoimageCoverage"
+style = ""
+format = "image/jpeg"
+epsg = [4326, "CRS:84"]
+resolution_m = 0.25
+max_size = [4096, 4096]
+requests_per_second = 4.0
+concurrency = 2
+max_attempts = 3
+compose_round = 12
+cache_tag = "pnoa"
+attribution = "© Instituto Geográfico Nacional de España, CC BY 4.0"
+checked = "2026-11-19"
+notes = "MaxWidth/MaxHeight 4096 verified in WMS GetCapabilities. Note: Melilla imagery uses Pléiades Neo © Airbus DS (third-party rights)."
+
+[capability.licence]
+id = "CC-BY-4.0"
+url = "https://creativecommons.org/licenses/by/4.0/"
+redistributable = true
+commercial = true
+share_alike = false
+
+[[capability]]
+kind = "elevation"
+protocol = "wcs"
+url = "https://servicios.idee.es/wcs-inspire/mdt"
+coverage_id = "Elevacion4258_5"
+format = "image/tiff"
+epsg = [4258]
+resolution_m = 5.0
+max_size = [4096, 4096]
+requests_per_second = 2.0
+concurrency = 2
+max_attempts = 3
+cache_tag = "spain_ign"
+attribution = "© Instituto Geográfico Nacional de España, CC BY 4.0"
+checked = "2026-11-19"
+notes = "MDT05 (Elevacion4258_5). MDT02 (Elevacion4258_2) is no longer published on this WCS (NoSuchCoverage as of 2026-11-18). MAXSIZE not declared in capabilities; client limits tiles to 4096 px."
+
+[capability.licence]
+id = "CC-BY-4.0"
+url = "https://creativecommons.org/licenses/by/4.0/"
+redistributable = true
+commercial = true
+share_alike = false

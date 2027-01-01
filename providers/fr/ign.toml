@@ -1,0 +1,76 @@
+# France — IGN Géoplateforme (BD ORTHO + RGE ALTI)
+schema = 1
+id = "france-ign"
+name = "IGN France (RGE ALTI / BD ORTHO)"
+country = "FR"
+region_label = "France"
+priority = 90
+
+[coverage]
+kind = "country"
+iso = "FR"
+bbox = [42.33, -5.2, 51.2, 8.25]
+extra_bboxes = [
+    [41.3, 8.5, 43.05, 9.6],
+]
+exclude_bboxes = [
+    [45.9, 6.25, 47.75, 10.55],
+    # Southern England, Belgium, Luxembourg and Germany, which the box above reaches into.
+    [49.9, -6.0, 51.2, 1.5],
+    [50.8, 2.9, 51.2, 4.25],
+    [50.2, 4.25, 51.2, 8.25],
+    [49.55, 5.45, 50.2, 6.4],
+    [49.2, 6.9, 50.2, 8.25],
+]
+
+[[capability]]
+kind = "ortho"
+protocol = "wmts"
+url = "https://data.geopf.fr/wmts"
+layer = "ORTHOIMAGERY.ORTHOPHOTOS"
+style = "normal"
+tile_matrix_set = "PM"
+max_zoom = 19
+format = "image/jpeg"
+epsg = [3857]
+resolution_m = 0.20
+requests_per_second = 10.0
+concurrency = 2
+max_attempts = 3
+compose_round = 12
+cache_tag = "fr_ign"
+attribution = "BD ORTHO® © IGN France — Géoplateforme, Licence Ouverte 2.0"
+checked = "2026-11-19"
+notes = "WMTS layer ORTHOIMAGERY.ORTHOPHOTOS verified in GetCapabilities (PM_0_19). Replaces deprecated WCS endpoint."
+
+[capability.licence]
+id = "Licence-Ouverte-2.0"
+url = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+redistributable = true
+commercial = true
+share_alike = false
+
+[[capability]]
+kind = "elevation"
+protocol = "wms"
+url = "https://data.geopf.fr/wms-r"
+layer = "ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES"
+style = "normal"
+format = "image/geotiff"
+epsg = ["CRS:84"]
+resolution_m = 1.0
+max_size = [5010, 5010]
+requests_per_second = 5.0
+concurrency = 2
+max_attempts = 3
+cache_tag = "fr_ign"
+attribution = "RGE ALTI® © IGN France — Géoplateforme, Licence Ouverte 2.0"
+checked = "2026-11-19"
+notes = "Géoplateforme /wcs/ows returns 404 and /telechargement/ distributes multi-hundred-MB departmental .7z archives in Lambert-93. Using WMS-R ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES (RGE ALTI float32 GeoTIFF in CRS:84); rate-limited at 40 req/s with HTTP 429 retry-after: 5."
+
+[capability.licence]
+id = "Licence-Ouverte-2.0"
+url = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+redistributable = true
+commercial = true
+share_alike = false

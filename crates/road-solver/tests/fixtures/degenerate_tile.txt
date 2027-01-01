@@ -1,0 +1,29 @@
+# The input of one tile (600 m tiles, 8 m ground grid) that breaks the constrained triangulation
+# the tile is meshed with:
+#
+#   thread '<unnamed>' panicked at spade-2.15.1/src/cdt.rs:978:21:
+#   assertion failed: !previous_region.is_empty() || from == final_vertex
+#
+# The five borders and nine points that break it, at a made-up position: the vertices 7 and 5 lie
+# on the borders 0-1 and 7-8 instead of ending them (exactly on one, 1.8 mm off the other, one
+# cell of the snapped grid). The library gets a crossing a hair from a vertex where it needs a
+# crossing at one.
+#
+# The numbers are snap-grid coordinates, and the failure depends on them: moved anywhere else, the
+# same five borders break it only about three times in a hundred.
+bounds 1800 -2400 2400 -1800
+snap 0.0078125
+point 2393.2734375 -1911.09375
+point 2393.9140625 -1906.3125
+point 2390.640625 -1907.0703125
+point 2391.25 -1902.53125
+point 2392.515625 -1904.9453125
+point 2392.296875 -1906.5234375
+point 2392.203125 -1907.2265625
+point 2393.859375 -1906.734375
+point 2390.734375 -1906.3125
+border 0 1
+border 2 3
+border 4 5
+border 5 6
+border 7 8

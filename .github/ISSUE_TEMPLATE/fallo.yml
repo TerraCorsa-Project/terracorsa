@@ -1,0 +1,27 @@
+name: Fallo en una pista o en el programa / Bug
+description: Algo sale mal al generar o al conducir / Something goes wrong when generating or driving
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasa / What happens
+      description: Pega capturas si puedes / Paste screenshots if you can
+    validations: {required: true}
+  - type: textarea
+    id: tramo
+    attributes:
+      label: Código de tramo o zona / Stage code or area
+      description: "Botón «Copiar código». Lleva las coordenadas: no lo pongas si no quieres decir de dónde es. / It contains the coordinates: leave it out if you would rather not share the place."
+  - type: input
+    id: version
+    attributes:
+      label: Versión, sistema y RAM / Version, system and RAM
+      placeholder: 0.1.0-beta, Windows 11, 16 GB
+    validations: {required: true}
+  - type: textarea
+    id: audit
+    attributes:
+      label: Mensaje de error o salida de `terracorsa audit` / Error message or `terracorsa audit` output
+      description: "Antes de pegarlo, borra tu nombre de usuario si sale en alguna ruta. / Before pasting, remove your user name if it appears in any path."
+      render: text

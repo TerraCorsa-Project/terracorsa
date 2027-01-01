@@ -1,0 +1,83 @@
+# Italy, South Tyrol — Autonome Provinz Bozen
+schema = 1
+id = "it-bz-province"
+name = "Provincia autonoma di Bolzano (DTM 2,5 m / Ortofoto 2023)"
+country = "IT"
+region_label = "South Tyrol"
+priority = 97
+
+# Outline from Natural Earth (public domain), simplified, with a strip of sea.
+[coverage]
+kind = "polygon"
+iso = "IT"
+polygon = [
+    [46.847, 10.487], [46.844, 10.527], [46.864, 10.647], [46.83, 10.739], [46.819, 10.749], [46.798, 10.72],
+    [46.787, 10.725], [46.791, 10.755], [46.777, 10.796], [46.781, 10.834], [46.765, 10.871], [46.774, 10.931],
+    [46.769, 10.996], [46.816, 11.053], [46.913, 11.092], [46.964, 11.174], [46.988, 11.314], [46.971, 11.41],
+    [47.008, 11.472], [46.989, 11.524], [47.001, 11.596], [46.992, 11.684], [46.971, 11.736], [46.989, 11.777],
+    [46.994, 11.823], [47.028, 11.899], [47.041, 12.015], [47.077, 12.116], [47.086, 12.181], [47.08, 12.205],
+    [47.053, 12.204], [47.033, 12.183], [47.011, 12.123], [46.995, 12.113], [46.928, 12.142], [46.907, 12.136],
+    [46.9, 12.172], [46.88, 12.196], [46.869, 12.267], [46.846, 12.276], [46.788, 12.271], [46.766, 12.343],
+    [46.712, 12.37], [46.691, 12.405], [46.676, 12.47], [46.639, 12.399], [46.619, 12.389], [46.628, 12.341],
+    [46.594, 12.208], [46.635, 12.177], [46.667, 12.091], [46.613, 12.072], [46.539, 12.022], [46.514, 11.853],
+    [46.504, 11.832], [46.529, 11.81], [46.51, 11.779], [46.507, 11.684], [46.473, 11.642], [46.368, 11.578],
+    [46.353, 11.538], [46.359, 11.478], [46.334, 11.455], [46.323, 11.408], [46.281, 11.388], [46.269, 11.371],
+    [46.292, 11.327], [46.259, 11.287], [46.223, 11.217], [46.235, 11.175], [46.266, 11.153], [46.284, 11.156],
+    [46.341, 11.201], [46.469, 11.214], [46.504, 11.2], [46.487, 11.145], [46.493, 11.117], [46.521, 11.087],
+    [46.516, 11.059], [46.458, 11.065], [46.445, 11.051], [46.478, 10.996], [46.43, 10.84], [46.447, 10.797],
+    [46.483, 10.763], [46.484, 10.746], [46.449, 10.658], [46.454, 10.625], [46.48, 10.569], [46.501, 10.482],
+    [46.539, 10.456], [46.551, 10.466], [46.578, 10.474], [46.604, 10.475], [46.626, 10.467], [46.644, 10.439],
+    [46.647, 10.399], [46.658, 10.384], [46.672, 10.378], [46.696, 10.401], [46.729, 10.406], [46.737, 10.422],
+    [46.75, 10.434], [46.757, 10.437], [46.771, 10.434], [46.795, 10.426], [46.82, 10.452], [46.861, 10.461],
+]
+
+[[capability]]
+kind = "ortho"
+protocol = "wms"
+url = "https://geoservices.buergernetz.bz.it/mapproxy/ows"
+layer = "p_bz-Orthoimagery:Aerial-2023-RGB"
+style = ""
+format = "image/jpeg"
+epsg = ["CRS:84"]
+max_size = [2000, 2000]
+blank_is_missing = true
+cache_tag = "it_bz"
+resolution_m = 0.2
+requests_per_second = 4.0
+concurrency = 2
+max_attempts = 3
+compose_round = 12
+attribution = "Provincia autonoma di Bolzano – Alto Adige, Ortofoto 2023, CC BY 4.0"
+checked = "2026-12-31"
+notes = "Licence from the metadata record of the layer."
+
+[capability.licence]
+id = "CC-BY-4.0"
+url = "https://creativecommons.org/licenses/by/4.0/"
+redistributable = true
+commercial = true
+share_alike = false
+
+[[capability]]
+kind = "elevation"
+protocol = "wcs"
+url = "https://geoservices9.civis.bz.it/geoserver/ows"
+coverage_id = "p_bz-Elevation:DigitalTerrainModel-2.5m"
+format = "GeoTIFF"
+max_size = [2048, 2048]
+tiled = true
+cache_tag = "it_bz"
+resolution_m = 2.5
+requests_per_second = 2.0
+concurrency = 2
+max_attempts = 3
+attribution = "Provincia autonoma di Bolzano – Alto Adige, DTM 2,5 m, CC0 1.0"
+checked = "2026-12-31"
+notes = "WCS 1.0.0 answers float metres in EPSG:4326. No-data -9999. Licence from the metadata record of the layer."
+
+[capability.licence]
+id = "CC0-1.0"
+url = "https://creativecommons.org/publicdomain/zero/1.0/"
+redistributable = true
+commercial = true
+share_alike = false

@@ -1,0 +1,64 @@
+# Netherlands — PDOK / RWS / HWH (Luchtfoto + AHN)
+schema = 1
+id = "nl-pdok"
+name = "PDOK (AHN / Luchtfoto)"
+country = "NL"
+region_label = "Netherlands"
+priority = 95
+
+[coverage]
+kind = "country"
+iso = "NL"
+bbox = [50.75, 3.35, 53.55, 7.25]
+
+[[capability]]
+kind = "ortho"
+protocol = "wmts"
+url = "https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0"
+layer = "Actueel_orthoHR"
+style = "default"
+tile_matrix_set = "OGC:1.0:GoogleMapsCompatible"
+max_zoom = 21
+format = "image/jpeg"
+epsg = [3857]
+resolution_m = 0.08
+max_size = [2500, 2500]
+requests_per_second = 6.0
+concurrency = 2
+max_attempts = 3
+compose_round = 12
+cache_tag = "nl_pdok"
+attribution = "Luchtfoto © PDOK / Beeldmateriaal Nederland, CC BY 4.0"
+checked = "2026-11-19"
+notes = "WMTS layer Actueel_orthoHR and TileMatrixSet OGC:1.0:GoogleMapsCompatible verified in GetCapabilities (zooms 00-21)."
+
+[capability.licence]
+id = "CC-BY-4.0"
+url = "https://creativecommons.org/licenses/by/4.0/"
+redistributable = true
+commercial = true
+share_alike = false
+
+[[capability]]
+kind = "elevation"
+protocol = "wcs"
+url = "https://service.pdok.nl/rws/ahn/wcs/v1_0"
+coverage_id = "dtm_05m"
+format = "image/tiff"
+epsg = [4326, 28992]
+resolution_m = 0.5
+max_size = [2048, 2048]
+requests_per_second = 4.0
+concurrency = 2
+max_attempts = 3
+cache_tag = "nl_pdok"
+attribution = "AHN (Actueel Hoogtebestand Nederland), PDOK / Rijkswaterstaat, CC0 1.0"
+checked = "2026-11-19"
+notes = "WCS 2.0.1 coverage dtm_05m verified in GetCapabilities & DescribeCoverage; serves Deflate+Predictor3 Float32 GeoTIFF in EPSG:4326."
+
+[capability.licence]
+id = "CC0-1.0"
+url = "https://creativecommons.org/publicdomain/zero/1.0/"
+redistributable = true
+commercial = true
+share_alike = false

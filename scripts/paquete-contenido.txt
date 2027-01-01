@@ -1,0 +1,12 @@
+# Contenido de los paquetes de TerraCorsa (lo leen scripts/empaquetar.sh y
+# scripts/empaquetar.ps1; así el paquete de Linux y el de Windows llevan lo mismo).
+#
+# Una entrada por línea, relativa a la raíz del repositorio. Las carpetas se
+# copian enteras. Las líneas vacías y las que empiezan por '#' se ignoran.
+# Los dos ejecutables, el LEEME.txt, el LICENCIAS-TERCEROS.txt y el SHA256SUMS
+# los añade el script: no van aquí.
+LICENSE
+README.md
+README.en.md
+CONTRIBUTING.md
+docs

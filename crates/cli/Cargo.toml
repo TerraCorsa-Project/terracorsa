@@ -1,0 +1,18 @@
+[package]
+name = "terracorsa-cli"
+version.workspace = true
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Command-line interface for TerraCorsa track generation"
+
+[[bin]]
+name = "terracorsa"
+path = "src/main.rs"
+
+[dependencies]
+terracorsa-pipeline = { path = "../pipeline" }
+terracorsa-road-solver = { path = "../road-solver" }
+terracorsa-core-geo = { path = "../core-geo" }
+terracorsa-ac-formats = { path = "../ac-formats" }
+serde_json = "1"
+tracing = "0.1"

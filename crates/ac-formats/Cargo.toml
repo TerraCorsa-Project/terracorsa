@@ -1,0 +1,24 @@
+[package]
+name = "terracorsa-ac-formats"
+version.workspace = true
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Assetto Corsa binary (.kn5, .ai) and configuration/CSP format exporters for TerraCorsa"
+
+[dependencies]
+ab_glyph = "0.2"
+dirs = "6"
+png = "0.17"
+jpeg-decoder = "0.3"
+rayon = "1"
+resvg = { version = "0.50", default-features = false }
+texpresso = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+
+[features]
+# Tests of the crates that export a track enable this so the atlas can be rasterized with the
+# self-made fixture instead of downloading CCRIGE. It is off in every real build.
+test-font = []

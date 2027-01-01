@@ -1,0 +1,19 @@
+name: Datos de un país o ciudad / Data for a country or city
+description: Conoces un relieve, foto aérea, catastro o inventario de árboles abierto / You know an open terrain, aerial photo, cadastre or tree dataset
+labels: [datos]
+body:
+  - type: input
+    id: lugar
+    attributes: {label: País o ciudad / Country or city}
+    validations: {required: true}
+  - type: input
+    id: enlace
+    attributes: {label: Enlace oficial al servicio o la descarga / Official link to the service or download}
+    validations: {required: true}
+  - type: input
+    id: licencia
+    attributes: {label: Licencia y su enlace / Licence and its link}
+    validations: {required: true}
+  - type: textarea
+    id: mas
+    attributes: {label: Resolución, cobertura y lo que sepas / Resolution, coverage and anything you know}

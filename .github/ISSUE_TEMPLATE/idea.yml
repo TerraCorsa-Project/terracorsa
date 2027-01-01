@@ -1,0 +1,8 @@
+name: Idea o sugerencia / Idea or suggestion
+description: Algo que te gustaría ver / Something you would like to see
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: Cuéntala / Tell us}
+    validations: {required: true}

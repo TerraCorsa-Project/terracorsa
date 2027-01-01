@@ -1,0 +1,29 @@
+# Licenses that may travel inside a TerraCorsa package.
+#
+# TerraCorsa is AGPL-3.0-or-later, so every third-party component has to be
+# usable under the AGPL: permissive licenses qualify, and so does the weak
+# file-level copyleft that the FSF lists as GPL-compatible (MPL-2.0 section 3.3
+# allows shipping MPL code inside a larger (A)GPL work). Anything else makes
+# scripts/licencias.py fail, and the package is not built.
+#
+# One SPDX identifier per line. Blank lines and lines starting with '#' are
+# comments. Lines starting with 'exc ' are the SPDX exceptions accepted after
+# 'WITH' (so "Apache-2.0 WITH LLVM-exception" passes).
+#
+# Permissive: no conditions beyond keeping the notice.
+0BSD
+Apache-2.0
+BSD-2-Clause
+BSD-3-Clause
+CC0-1.0
+ISC
+MIT
+MIT-0
+Unicode-3.0
+Unicode-DFS-2016
+Unlicense
+Zlib
+# Weak copyleft, compatible with the (A)GPL.
+MPL-2.0
+# Exceptions.
+exc LLVM-exception

@@ -1,0 +1,293 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Saca los paquetes de Windows y de Linux con los mismos scripts que se usan a
+# mano (scripts/empaquetar.sh y scripts/empaquetar.ps1) y los deja en una
+# release EN BORRADOR y PRE-RELEASE. No publica nada: eso lo hace una persona a mano
+# después de probarla. Los pasos están en docs/publicar.md.
+#
+# Solo se dispara a mano o al subir una etiqueta v*; nunca en cada push ni en
+# pull requests. Usa los runners de GitHub (ubuntu-latest y windows-latest), así
+# que mientras el repositorio sea privado no se lanza —gasta minutos de la
+# cuenta—: hasta que sea público, los paquetes se sacan a mano con
+# scripts/empaquetar.sh y scripts/empaquetar.ps1, como cuenta docs/publicar.md.
+
+name: Paquete
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión a empaquetar, sin la v (vacío: la de Cargo.toml)"
+        required: false
+        default: ""
+      etiqueta:
+        description: "Etiqueta de la release en borrador (vacío: v<versión>)"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+# Lo mínimo: solo el trabajo que crea la release pide contents: write.
+permissions:
+  contents: read
+
+concurrency:
+  group: paquete-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_NET_RETRY: "5"
+
+jobs:
+  paquete:
+    name: Paquete ${{ matrix.nombre }}
+    # Mientras el repositorio sea privado no se gastan runners de GitHub: los paquetes salen a
+    # mano con scripts/empaquetar.*. Al hacerlo público, este trabajo arranca solo.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            nombre: linux-x64
+          - os: windows-latest
+            nombre: windows-x64
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+        with:
+          # El paquete usa la fecha del commit como fecha de los ficheros
+          # (SOURCE_DATE_EPOCH), para que dos ejecuciones den el mismo .tar.gz.
+          fetch-depth: 0
+
+      - name: Resolver la versión
+        id: version
+        shell: bash
+        env:
+          ENTRADA_VERSION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.version || '' }}
+          ENTRADA_ETIQUETA: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.etiqueta || '' }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          en_manifiesto=$(awk '
+            /^\[workspace\.package\]/ { dentro = 1; next }
+            /^\[/ { dentro = 0 }
+            dentro && /^[[:space:]]*version[[:space:]]*=/ {
+              linea = $0
+              sub(/^[^"]*"/, "", linea)
+              sub(/".*$/, "", linea)
+              print linea
+              exit
+            }' Cargo.toml)
+          if [ -z "$en_manifiesto" ]; then
+            echo "::error::No encuentro la versión en [workspace.package] de Cargo.toml"
+            exit 1
+          fi
+          if [ "$EVENTO" = "push" ]; then
+            etiqueta="$REF_NAME"
+            version="${REF_NAME#v}"
+          else
+            version="$ENTRADA_VERSION"
+            etiqueta="$ENTRADA_ETIQUETA"
+            [ -n "$version" ] || version="$en_manifiesto"
+            [ -n "$etiqueta" ] || etiqueta="v$version"
+          fi
+          if [ "$version" != "$en_manifiesto" ]; then
+            echo "::error::La versión $version no coincide con Cargo.toml ($en_manifiesto): sube la versión y vuelve a etiquetar."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "etiqueta=$etiqueta" >> "$GITHUB_OUTPUT"
+          echo "Versión $version, etiqueta $etiqueta"
+
+      - name: GTK y WebKitGTK para terracorsa-app (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            libgtk-3-dev libwebkit2gtk-4.1-dev libsoup-3.0-dev pkg-config
+
+      - name: Comprobar las herramientas
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustc --version
+          cargo --version
+          python3 --version || python --version
+
+      - name: Todas las fuentes descargadas (mismos avisos de licencias en los dos paquetes)
+        shell: bash
+        run: cargo fetch --locked
+
+      - name: Empaquetar (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./scripts/empaquetar.sh --version "$VERSION" --check
+
+      - name: Empaquetar (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./scripts/empaquetar.ps1 -Version $env:VERSION -Check
+
+      - name: Sacar el SHA-256 de lo empaquetado
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -l dist/
+          for suma in dist/*.sha256; do
+            echo "--- $suma"
+            cat "$suma"
+            ( cd dist && sha256sum -c "$(basename "$suma")" )
+          done
+
+      - name: Guardar el paquete
+        uses: actions/upload-artifact@v4
+        with:
+          name: paquete-${{ matrix.nombre }}
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+            dist/*.zip
+            dist/*.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  publicar:
+    name: Release en borrador
+    needs: paquete
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # El único trabajo con permiso de escritura: es el que crea la release.
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Resolver la versión y la etiqueta
+        id: version
+        shell: bash
+        env:
+          ENTRADA_VERSION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.version || '' }}
+          ENTRADA_ETIQUETA: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.etiqueta || '' }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          en_manifiesto=$(awk '
+            /^\[workspace\.package\]/ { dentro = 1; next }
+            /^\[/ { dentro = 0 }
+            dentro && /^[[:space:]]*version[[:space:]]*=/ {
+              linea = $0
+              sub(/^[^"]*"/, "", linea)
+              sub(/".*$/, "", linea)
+              print linea
+              exit
+            }' Cargo.toml)
+          if [ "$EVENTO" = "push" ]; then
+            etiqueta="$REF_NAME"
+            version="${REF_NAME#v}"
+          else
+            version="$ENTRADA_VERSION"
+            etiqueta="$ENTRADA_ETIQUETA"
+            [ -n "$version" ] || version="$en_manifiesto"
+            [ -n "$etiqueta" ] || etiqueta="v$version"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "etiqueta=$etiqueta" >> "$GITHUB_OUTPUT"
+
+      - name: Recoger los paquetes de los dos sistemas
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Crear la release en borrador y subir los paquetes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETA: ${{ steps.version.outputs.etiqueta }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          ls -l dist/
+          shopt -s nullglob
+          ficheros=(dist/*.tar.gz dist/*.zip dist/*.tar.gz.sha256 dist/*.zip.sha256)
+          if [ "${#ficheros[@]}" -lt 4 ]; then
+            echo "::error::Faltan paquetes: se esperaban el .tar.gz, el .zip y sus dos sumas"
+            exit 1
+          fi
+          : > dist/SHA256SUMS
+          ( cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS )
+          cat dist/SHA256SUMS
+
+          cat > notas.md <<'NOTAS'
+          Paquete generado por el workflow `Paquete`; los pasos están en `docs/publicar.md`.
+
+          **Esto es un borrador y una pre-release a propósito: no está publicado.** Descárgalo,
+          pruébalo en Windows y en Linux y publícalo a mano cuando esté comprobado.
+
+          Dentro de cada paquete:
+
+          - `terracorsa`: la línea de órdenes.
+          - `terracorsa-app`: la aplicación de escritorio.
+          - `LEEME.txt`: cómo arrancar y qué hace falta (`curl`; en Linux, GTK 3 y WebKitGTK 4.1).
+          - `LICENSE`, `README.md`, `README.en.md`, `CONTRIBUTING.md` y `docs/`.
+          - `LICENCIAS-TERCEROS.txt`: las licencias de todas las bibliotecas que van dentro.
+          - `SHA256SUMS`: las sumas de los dos ejecutables.
+
+          Para comprobar la descarga:
+
+          ```bash
+          sha256sum -c terracorsa-<versión>-linux-x64.tar.gz.sha256
+          ```
+
+          ```powershell
+          Get-FileHash .\terracorsa-<versión>-windows-x64.zip -Algorithm SHA256
+          ```
+
+          TerraCorsa se distribuye bajo AGPL-3.0-or-later.
+          NOTAS
+
+          if gh release view "$ETIQUETA" > /dev/null 2>&1; then
+            echo "La release $ETIQUETA ya existe; solo subo los ficheros."
+          else
+            gh release create "$ETIQUETA" \
+              --draft \
+              --prerelease \
+              --target "$GITHUB_SHA" \
+              --title "TerraCorsa $VERSION" \
+              --notes-file notas.md
+          fi
+          gh release upload "$ETIQUETA" "${ficheros[@]}" dist/SHA256SUMS --clobber
+
+      - name: Comprobar que sigue en borrador y pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETA: ${{ steps.version.outputs.etiqueta }}
+        run: |
+          set -euo pipefail
+          estado=$(gh release view "$ETIQUETA" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')
+          echo "borrador y pre-release: $estado"
+          if [ "$estado" != "true true" ]; then
+            echo "::error::La release $ETIQUETA no es borrador y pre-release; no la toco más."
+            exit 1
+          fi
+          {
+            echo "### Release en borrador \`$ETIQUETA\` lista para probar"
+            echo
+            echo "Sigue **sin publicar**: revísala y publícala a mano (docs/publicar.md)."
+            echo
+            gh release view "$ETIQUETA" --json url,assets \
+              --jq '.url, "", (.assets[] | "- `\(.name)` (\(.size) bytes)")'
+          } >> "$GITHUB_STEP_SUMMARY"

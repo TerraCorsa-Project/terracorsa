@@ -1,0 +1,19 @@
+{
+  "name": "terracorsa-ui",
+  "private": true,
+  "version": "0.1.0-beta",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src-ui",
+    "build": "bun build src-ui/main.ts --outfile ui/app.js --target browser --format iife",
+    "dev": "bun build src-ui/main.ts --outfile ui/app.js --target browser --format iife --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "three": "0.160.0"
+  }
+}

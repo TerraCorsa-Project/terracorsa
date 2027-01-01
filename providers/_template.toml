@@ -1,0 +1,55 @@
+# Declarative geospatial provider template for TerraCorsa.
+# Copy this file to providers/<iso>/<provider>.toml and fill in verified values
+# from the service's GetCapabilities / API documentation.
+# Never commit third-party imagery, elevation, or vector data to the repository.
+
+schema = 1
+id = "xx-agency-dataset"                 # immutable machine ID (used in cache keys & ATTRIBUTION.txt)
+name = "Agency Name — Dataset"
+country = "XX"                           # ISO 3166-1 alpha-2 code (or "GLOBAL")
+region_label = "Country"
+priority = 80                            # higher wins (ES=100, CH/NL=95, FR=90, regional=80, global=10)
+
+[coverage]
+kind = "country"                         # country | bbox | polygon | global
+iso = "XX"
+bbox = [0.0, 0.0, 1.0, 1.0]              # [min_lat, min_lon, max_lat, max_lon]
+# extra_bboxes = []                      # optional disjoint envelopes (islands, overseas)
+# exclude_bboxes = []                    # optional boxes excluded from this envelope
+# file = "coverage/xx.geojson"           # required when kind = "polygon" (or inline polygon = [[lat, lon], ...])
+
+[[capability]]
+kind = "ortho"                           # ortho | elevation | lidar | landcover | roads | rail | pois | signs
+protocol = "wms"                         # wms | wmts | wcs | wfs | xyz | stac | download | ogcapi | arcgis | cog
+url = "https://example.org/wms"          # xyz may be a template with {z} {x} {y}
+# blank_is_missing = true                # the service paints white or black outside its territory
+# Relief read square by square, each one cached once (elevation only):
+# tiled = true                           # wcs, arcgis (ImageServer), download, cog, stac
+# native_epsg = 25832                    # files, or a WCS 2.0.1 with axes E and N: 258xx, 326xx, 27700, 3035
+# tile_size_m = 1000.0                   # side of one file; its corner goes in the url as
+#                                        # {e_km} {n_km}, {e_m} {n_m} or {gb5km}
+# file_size_m = 50000.0                  # cog template: side of the files, tile_size_m being the block read
+# empty_value = 0.0                     # height answered where there is no ground
+layer = "ORTHO_LAYER"
+# style = ""
+# tile_matrix_set = "PM"                 # required for WMTS
+# max_zoom = 19                          # optional for WMTS / XYZ
+format = "image/jpeg"
+epsg = [4326, "CRS:84"]
+resolution_m = 0.25
+max_size = [4096, 4096]                  # MaxWidth x MaxHeight from GetCapabilities
+requests_per_second = 4.0
+concurrency = 2
+max_attempts = 3
+compose_round = 12
+cache_tag = "xx_agency"
+attribution = "© Agency Name, CC BY 4.0"
+checked = "2026-11-19"
+notes = "Verified against GetCapabilities on YYYY-MM-DD."
+
+[capability.licence]
+id = "CC-BY-4.0"
+url = "https://creativecommons.org/licenses/by/4.0/"
+redistributable = true
+commercial = true
+share_alike = false

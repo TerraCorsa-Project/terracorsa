@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="terracorsa-token" content="__TERRACORSA_API_TOKEN__" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+  <title data-i18n="app.title">TerraCorsa — Generador de Circuitos y Tramos</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Row 1: Minimalist Per-OS Titlebar (Flow on Linux/Windows, Cupertino on macOS) -->
+    <header class="titlebar mode-flow" id="titlebar">
+      <div class="titlebar-left">
+        <div class="win-controls-cupertino" data-i18n-aria="win.group.cupertino" aria-label="Controles de ventana estilo Cupertino">
+          <button class="win-dot close" id="win-close" data-i18n-title="common.close" title="Cerrar" aria-label="Cerrar">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M3 3l6 6M9 3l-6 6" />
+            </svg>
+          </button>
+          <button class="win-dot min" id="win-minimize" data-i18n-title="win.minimize" title="Minimizar" aria-label="Minimizar">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M2.5 6h7" />
+            </svg>
+          </button>
+          <button class="win-dot max win-max-btn" id="win-maximize" data-i18n-title="win.maximize" title="Maximizar" aria-label="Maximizar">
+            <svg class="icon-max" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="7" height="7" rx="1" />
+            </svg>
+            <svg class="icon-restore" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="5.8" height="5.8" rx="0.8" />
+              <path d="M4.2 4V2.5a0.7 0.7 0 0 1 0.7-0.7h4.6a0.7 0.7 0 0 1 0.7 0.7v4.6a0.7 0.7 0 0 1-0.7 0.7H8" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="window-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19c4-6 3-11 8-14M20 19c-4-6-3-11-8-14" />
+              <path d="M12 19v-2M12 13v-2M12 7V5" />
+            </svg>
+          </span>
+          <span><strong>TERRACORSA</strong> &nbsp;•&nbsp; <span data-i18n="app.tagline">GENERADOR DE CIRCUITOS Y TRAMOS</span></span>
+        </div>
+      </div>
+
+      <div class="titlebar-right">
+        <span class="titlebar-meta-tag">GNU AGPLv3 · OSM / IGN</span>
+        <div class="win-controls-flow" data-i18n-aria="win.group.flow" aria-label="Controles de ventana estilo Flow">
+          <button class="win-flow-btn min" id="win-minimize-flow" type="button" data-i18n-title="win.minimize" title="Minimizar" aria-label="Minimizar">
+            <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M2 6h8" />
+            </svg>
+          </button>
+          <button class="win-flow-btn max win-max-btn" id="win-maximize-flow" type="button" data-i18n-title="win.maximize" title="Maximizar" aria-label="Maximizar">
+            <svg class="icon-max" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+              <rect x="2" y="2" width="8" height="8" rx="1" />
+            </svg>
+            <svg class="icon-restore" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.8" y="3.8" width="6.2" height="6.2" rx="0.8" />
+              <path d="M4 3.8V2.2a0.7 0.7 0 0 1 0.7-0.7h5.1a0.7 0.7 0 0 1 0.7 0.7v5.1a0.7 0.7 0 0 1-0.7 0.7H8" />
+            </svg>
+          </button>
+          <button class="win-flow-btn close" id="win-close-flow" type="button" data-i18n-title="common.close" title="Cerrar" aria-label="Cerrar">
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 2: Toolbar with Left Dropdowns, Prominent Center Town Search, Right View Actions -->
+    <nav class="app-toolbar" data-i18n-aria="bar.label" aria-label="Barra de herramientas">
+      <div class="toolbar-left">
+        <button class="circle-btn" id="btn-undo-pt" data-i18n-title="bar.undoPoint" title="Deshacer último punto" aria-label="Deshacer último punto">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14l-4-4 4-4" />
+            <path d="M5 10h10a4 4 0 1 1 0 8h-1" />
+          </svg>
+        </button>
+
+        <!-- Custom Neumorphic Pill Dropdown #1: Preset -->
+        <div class="fd-dropdown" id="preset-dropdown" data-value="morcuera">
+          <button class="fd-pill-trigger" id="preset-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="led-dot green" aria-hidden="true"></span>
+            <span class="label" id="preset-label">Puerto de la Morcuera</span>
+            <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="fd-dropdown-menu" id="preset-menu" role="listbox">
+            <button class="fd-menu-item selected" type="button" data-value="morcuera">
+              <span class="led-dot green"></span>
+              <span>Puerto de la Morcuera (M-611)<small data-i18n="preset.morcuera.sub">Puerto de montaña en la sierra de Madrid</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="navacerrada">
+              <span class="led-dot green"></span>
+              <span>Puerto de Navacerrada (M-601)<small data-i18n="preset.navacerrada.sub">Rally Sierra de Madrid (A-B)</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="teruel">
+              <span class="led-dot warm"></span>
+              <span data-i18n="preset.teruel">Teruel (Centro histórico)<small data-i18n="preset.teruel.sub">Casco histórico, torres mudéjares y ribera</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="cotos">
+              <span class="led-dot green"></span>
+              <span>Puerto de Cotos - Rascafría (M-604)<small data-i18n="preset.cotos.sub">Tramo técnico de montaña</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="atazar">
+              <span class="led-dot warm"></span>
+              <span data-i18n="preset.atazar">Presa de El Atazar (Tramo Montaña)<small data-i18n="preset.atazar.sub">Puerto revirado junto al embalse</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="cobena">
+              <span class="led-dot blue"></span>
+              <span>Cobeña - Daganzo<small data-i18n="preset.cobena.sub">Carretera rural de campiña</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="castellana">
+              <span class="led-dot blue"></span>
+              <span>Paseo de la Castellana<small data-i18n="preset.castellana.sub">Circuito urbano cerrado</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="guadarrama">
+              <span class="led-dot warm"></span>
+              <span>Valle de Guadarrama<small data-i18n="preset.guadarrama.sub">Free Roam área abierta</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="custom">
+              <span class="led-dot blue"></span>
+              <span data-i18n="preset.custom">Área personalizada<small data-i18n="preset.custom.sub">Trazado libre en el mapa</small></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Neumorphic Pill Dropdown #2: Map Layer -->
+        <div class="fd-dropdown" id="layer-dropdown" data-value="osm">
+          <button class="fd-pill-trigger" id="layer-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="led-dot blue" aria-hidden="true"></span>
+            <span class="label" id="layer-label">OpenStreetMap</span>
+            <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="fd-dropdown-menu" id="layer-menu" role="listbox">
+            <button class="fd-menu-item selected" type="button" data-value="osm">
+              <span class="led-dot blue"></span>
+              <span>OpenStreetMap<small data-i18n="layer.osm.sub">Calles, puertos y trazado vectorial</small></span>
+            </button>
+            <button class="fd-menu-item" type="button" data-value="pnoa">
+              <span class="led-dot green"></span>
+              <span>IGN España PNOA<small data-i18n="layer.pnoa.sub">Ortofoto aérea de alta resolución</small></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Real Town / Road Search Pill -->
+      <div class="toolbar-search-wrap">
+        <div class="search-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="town-search-input" type="text" data-i18n-placeholder="bar.search.placeholder" placeholder="Buscar pueblo, puerto, carretera o coordenadas (ej. Navacerrada o 40.768,-4.022,40.798,-3.992)..." />
+          <button class="search-pill-clear" id="btn-clear-search" type="button" data-i18n-title="bar.search.clear" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">
+            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M3 3l6 6M9 3l-6 6" />
+            </svg>
+          </button>
+          <button class="search-pill-submit" id="btn-town-search" type="button" data-i18n="bar.search.submit">Buscar</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+
+      <!-- Right: 3 Circular Convex View Buttons -->
+      <div class="toolbar-actions">
+        <button class="circle-btn lg active" id="btn-view-map" data-i18n-title="bar.map" data-i18n-aria="bar.map.aria" title="Mapa 2D (OSM / PNOA)" aria-label="Mapa 2D">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" />
+            <path d="M9 3v15M15 6v15" />
+          </svg>
+        </button>
+        <button class="circle-btn lg" id="btn-view-3d" data-i18n-title="bar.3d" data-i18n-aria="bar.3d.aria" title="Vista 3D ('Así se verá en el juego')" aria-label="Vista 3D">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" />
+            <path d="M12 22V12M21 7l-9 5-9-5" />
+          </svg>
+          <span class="notif-dot" id="dot-3d-ready" aria-hidden="true"></span>
+        </button>
+        <button class="circle-btn lg" id="btn-settings" data-i18n-title="bar.settings" data-i18n-aria="bar.settings.aria" title="Ajustes (regiones sin conexión, actualizaciones y caché)" aria-label="Ajustes">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace + Right Panel -->
+    <div class="content-grid">
+      <section class="workspace-stage">
+        <div class="stage-inner">
+          <div id="map-pane"></div>
+
+          <!-- Floating Map Tools Bar (Top-Left of 2D Map) -->
+          <div class="map-tools-bar" id="map-tools-bar">
+            <button class="map-tool-btn" id="btn-fit-bbox" type="button" data-i18n-title="tool.viewport.title" title="Ajustar caja de generación a la vista actual del mapa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
+              </svg>
+              <span data-i18n="tool.viewport">Usar zona visible</span>
+            </button>
+            <button class="map-tool-btn" id="btn-tool-center" type="button" data-i18n-title="tool.center.title" title="Arrastra y haz zoom libremente; un clic simple centra la caja de 2.5 x 2.5 km donde pulses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+              <span data-i18n="tool.center">Clic centra zona</span>
+            </button>
+            <button class="map-tool-btn" id="btn-draw-bbox" type="button" data-i18n-title="tool.box.title" title="Pulsa y arrastra sobre el mapa para dibujar la caja (o mantén Shift + arrastrar)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3" />
+              </svg>
+              <span data-i18n="tool.box">Dibujar caja</span>
+            </button>
+            <button class="map-tool-btn active" id="btn-tool-route" type="button" data-i18n-title="tool.route.title" title="Haz clic en el mapa para fijar Salida A, puntos intermedios y Meta B (arrastrar mueve el mapa)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="18" r="2.5" />
+                <circle cx="18" cy="6" r="2.5" />
+                <path d="M8 16c2-5 6-5 8-8" />
+              </svg>
+              <span data-i18n="tool.route">Trazar ruta (A - B)</span>
+            </button>
+            <button class="map-tool-btn" id="btn-map-sv-pin" type="button" data-i18n-title="tool.street.title" title="Haz clic en cualquier calle para abrir Street View 3D a 1.6m">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span>Street View</span>
+            </button>
+            <button class="map-tool-btn" id="btn-map-undo" type="button" data-i18n-title="tool.undo.title" title="Deshacer el último cambio en la caja o ruta (Ctrl+Z)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 14L4 9l5-5" />
+                <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+              </svg>
+              <span data-i18n="tool.undo">Deshacer (Ctrl+Z)</span>
+            </button>
+            <button class="map-tool-btn" id="btn-map-redo" type="button" data-i18n-title="map.redo.title" title="Rehacer el último cambio en la caja o la ruta (Ctrl+Y)" aria-label="Rehacer el último cambio en la caja o la ruta (Ctrl+Y)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 14l5-5-5-5" />
+                <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+              </svg>
+              <span data-i18n="map.redo">Rehacer (Ctrl+Y)</span>
+            </button>
+            <button class="map-tool-btn" id="btn-clear-pts" type="button" data-i18n-title="tool.clear.title" title="Limpiar puntos del trazado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+              </svg>
+              <span data-i18n="tool.clear">Limpiar</span>
+            </button>
+          </div>
+          <div class="map-tool-hint" id="map-tool-hint" data-i18n="tool.hint.route">Haz clic en Salida (A) y luego en Meta (B) — la caja de generación se ajustará sola a tu ruta</div>
+
+          <!-- Offline coverage of the selected box (GET /api/regions/which) -->
+          <div class="map-coverage hidden" id="map-coverage">
+            <span class="led-dot blue" id="map-coverage-dot" aria-hidden="true"></span>
+            <span class="map-coverage-copy" id="map-coverage-text" data-i18n="coverage.checking">Comprobando datos sin conexión…</span>
+            <button class="mini-ghost-btn" id="btn-coverage-download" type="button" data-i18n="common.download">Descargar</button>
+          </div>
+
+          <div id="preview-pane">
+            <canvas id="three-canvas"></canvas>
+
+            <div class="hud-box" id="preview-hud">
+              <div class="hud-metrics" id="hud-metrics" data-i18n="view.hud.empty">VISTA AÉREA · Sin malla cargada</div>
+              <div id="preview-stats" data-i18n="view.stats.empty">
+                Genera una vista previa 3D para explorar las calles, edificios y desnivel de tu pueblo.
+              </div>
+              <div class="hud-fps" id="viewer-fps">— fps</div>
+              <div class="hud-input" id="hud-input-device" data-i18n="viewer.input.keyboard">Teclado y ratón</div>
+            </div>
+
+            <div class="preview-controls preview-topbar" id="preview-controls">
+              <button class="neu-action-btn" id="btn-drop-here" type="button" data-i18n="viewer.drop.here" data-i18n-title="viewer.drop.title" title="Baja la cámara a la altura de los ojos en el centro de la vista; con el botón derecho, en el punto que elijas">Caer aquí</button>
+              <button class="neu-action-btn" id="btn-back-aerial" type="button" style="display:none;" data-i18n="viewer.street.back" data-i18n-title="viewer.street.backTitle" title="Vuelve a la órbita aérea desde la misma posición y mirando al mismo sitio">Vista aérea (Esc)</button>
+            </div>
+
+            <!-- Aerial photo failed: short reason over the viewer, never the server HTML -->
+            <div class="ortho-notice hidden" id="ortho-notice" role="status">
+              <span class="led-dot warm" aria-hidden="true"></span>
+              <span class="ortho-notice-text" id="ortho-notice-text"></span>
+              <button class="mini-ghost-btn" id="btn-ortho-retry" type="button" data-i18n="ortho.retry">Reintentar</button>
+              <button class="texture-notice-close" id="btn-ortho-close" type="button" data-i18n-title="common.close" title="Cerrar" aria-label="Cerrar">
+                <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M3 3l6 6M9 3l-6 6" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Steering-wheel calibration: four short steps over the viewer -->
+            <div class="wheel-calib hidden" id="wheel-calibration" role="dialog" aria-modal="true" aria-labelledby="wheel-calib-title">
+              <div class="wheel-calib-card">
+                <div class="wheel-calib-head">
+                  <h3 id="wheel-calib-title" data-i18n="viewer.calib.title">Calibración del volante</h3>
+                  <button class="texture-notice-close" id="btn-wheel-calib-close" type="button" title="Cerrar" aria-label="Cerrar" data-i18n-title="viewer.calib.close" data-i18n-aria="viewer.calib.close">
+                    <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M3 3l6 6M9 3l-6 6" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="wheel-calib-step" id="wheel-calib-step"></div>
+                <p class="wheel-calib-hint" id="wheel-calib-hint"></p>
+                <div class="wheel-calib-actions">
+                  <button class="neu-action-btn" id="btn-wheel-calib-primary" type="button" data-i18n="viewer.calib.start">Empezar</button>
+                  <button class="neu-action-btn" id="btn-wheel-calib-cancel" type="button" data-i18n="viewer.calib.cancel">Cancelar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Contextual 2-Tab Popover Card -->
+          <div class="fd-popover-card" id="stage-popover">
+            <div class="popover-tabs">
+              <button class="popover-tab active" type="button" data-tab="telemetry" data-i18n="pop.telemetry">Telemetría</button>
+              <button class="popover-tab" type="button" data-tab="controls" data-i18n="pop.controls">Controles</button>
+              <button class="popover-toggle-btn" id="btn-popover-collapse" type="button" data-i18n-title="pop.collapse" title="Minimizar tarjeta" aria-label="Minimizar tarjeta">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="popover-body">
+              <div class="popover-panel active" id="popover-telemetry">
+                <div class="popover-ctx-2d">
+                  <div class="slot-grid-2">
+                    <div class="fd-slot"><span class="k" data-i18n="pop.area">Área</span><span class="v" id="est-area">— km²</span></div>
+                    <div class="fd-slot"><span class="k" data-i18n="pop.ram">RAM pico</span><span class="v" id="est-ram">— MB</span></div>
+                    <div class="fd-slot"><span class="k" data-i18n="pop.size">Tamaño .kn5</span><span class="v" id="est-disk">— MB</span></div>
+                    <div class="fd-slot"><span class="k" data-i18n="pop.time">Tiempo est.</span><span class="v" id="est-time">— s</span></div>
+                  </div>
+                  <div class="popover-footnote" id="est-counts" data-i18n="pop.counts.empty">Calles est.: — · Edificios est.: —</div>
+                  <div class="popover-footnote" id="est-breakdown">—</div>
+                  <button class="mini-ghost-btn" id="est-region-download" type="button" hidden></button>
+                  <div class="popover-footnote" id="waypoint-summary" data-i18n="pop.waypoints.empty">Haz clic en el mapa para añadir puntos o usa Auto-trazar.</div>
+                </div>
+                <div class="popover-ctx-3d">
+                  <div class="slot-grid-2">
+                    <div class="fd-slot"><span class="k" data-i18n="pop.road">Trazado</span><span class="v" id="tel3d-road">— m</span></div>
+                    <div class="fd-slot"><span class="k" data-i18n="pop.scene">Escena 3D</span><span class="v" id="tel3d-meshes">—</span></div>
+                    <div class="fd-slot"><span class="k" data-i18n="pop.relief">Desnivel</span><span class="v" id="tel3d-elev">— m</span></div>
+                    <div class="fd-slot"><span class="k" data-i18n="pop.load">Carga real</span><span class="v" id="tel3d-time">— ms</span></div>
+                  </div>
+                  <div class="popover-footnote" id="tel3d-live" data-i18n="pop.live.ready">Vista aérea lista · Mallas optimizadas por corredor</div>
+                </div>
+              </div>
+
+              <div class="popover-panel" id="popover-controls">
+                <div class="popover-ctx-2d">
+                  <div class="slot-grid-2">
+                    <button class="fd-slot-btn" id="btn-use-viewport" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
+                      </svg>
+                      <span data-i18n="tool.viewport">Usar zona visible</span>
+                    </button>
+                    <button class="fd-slot-btn" id="btn-popover-draw-bbox" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3" />
+                      </svg>
+                      <span data-i18n="tool.box">Dibujar caja</span>
+                    </button>
+                    <button class="fd-slot-btn" id="btn-popover-auto-route" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 17l5-5 4 4 7-9" />
+                      </svg>
+                      <span data-i18n="pop.autoroute">Auto-trazar ruta</span>
+                    </button>
+                    <button class="fd-slot-btn" id="btn-quick-preview" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                        <circle cx="12" cy="12" r="2.2" />
+                      </svg>
+                      <span data-i18n="pop.preview">Previsualizar 3D</span>
+                    </button>
+                  </div>
+                  <div class="popover-footnote popover-cheat" data-i18n="pop.cheat2d">
+                    Clic izq: punto A/B · Arrastrar der: mover · Ctrl+Z: deshacer
+                    <button class="mini-ghost-btn" id="btn-refresh-est" type="button" data-i18n="pop.recalc">Recalcular</button>
+                  </div>
+                </div>
+                <div class="popover-ctx-3d">
+                  <div class="slot-grid-2">
+                    <button class="fd-slot-btn" id="btn-popover-drop" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                      </svg>
+                      <span data-i18n="viewer.drop.here">Caer aquí</span>
+                    </button>
+                    <button class="fd-slot-btn" id="btn-popover-aerial" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" />
+                        <path d="M12 22V12M21 7l-9 5-9-5" />
+                      </svg>
+                      <span data-i18n="viewer.street.back">Vista aérea (Esc)</span>
+                    </button>
+                    <button class="fd-slot-btn" id="btn-popover-back-map" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" />
+                      </svg>
+                      <span data-i18n="pop.backToMap">Volver al Mapa</span>
+                    </button>
+                  </div>
+                  <div class="popover-footnote popover-cheat" data-i18n="viewer.controls.cheat3d">Ratón: izq orbita · der desplaza · rueda zoom · doble clic acerca · clic der: Caer aquí · WASD: mover · Mayús: rápido · E/Q o espacio/ctrl: altura · Esc: vista aérea</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Bottom-Center Toast Pill -->
+          <div class="fd-toast-pill" id="stage-toast">
+            <span class="led-dot warm" aria-hidden="true"></span>
+            <span class="toast-copy">
+              <span id="bbox-readout">BBox: 40.7680, -4.0220 -> 40.7980, -3.9920</span>
+              <span> &nbsp;·&nbsp; </span>
+              <span id="server-status" data-i18n="toast.engine.ready">Motor Rust listo</span>
+              <span> &nbsp;·&nbsp; </span>
+              <span id="last-output-readout" data-i18n="toast.noExport">Sin exportación aún</span>
+            </span>
+            <button class="toast-close" id="btn-toast-close" type="button" data-i18n-title="toast.hide" title="Ocultar aviso" aria-label="Ocultar aviso">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M3 3l6 6M9 3l-6 6" />
+              </svg>
+            </button>
+          </div>
+          <button class="toast-restore-btn" id="btn-toast-restore" type="button" data-i18n-title="toast.show" title="Mostrar estado" aria-label="Mostrar estado">
+            <span class="led-dot warm"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar Panel ("Configuración de pista" / Contextual 3D Inspector) -->
+      <aside class="library-panel" id="inspector">
+        <div class="library-head">
+          <h2 id="inspector-title" data-i18n="side.track">Configuración de pista</h2>
+          <div class="slug-field-wrap">
+            <label class="slug-field-label" for="track-name" data-i18n="card.name.label">Nombre del circuito / tramo</label>
+            <input class="neu-inset-field" id="track-name" type="text" value="puerto_de_la_morcuera" data-i18n-placeholder="side.name.placeholder" placeholder="ej. tramo_de_montana" />
+            <div class="name-suggestion" id="name-suggestion" hidden>
+              <span class="name-suggestion-text" id="name-suggestion-text"></span>
+              <button class="mini-ghost-btn" id="btn-use-name-suggestion" type="button" data-i18n="card.name.use">Usar sugerencia</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="library-scroll">
+          <!-- Contextual 3D Camera & Driving Controls (shown when activeView !== 'map') -->
+          <div class="sidebar-3d-controls" id="sidebar-3d-controls" style="display:none;">
+            <div class="sidebar-section-title" data-i18n="viewer.controls.title">Controles 3D y Cámara</div>
+
+            <div class="sidebar-control-card">
+              <div class="slider-row-head">
+                <span data-i18n="viewer.input.moveSpeed">Velocidad de cámara (WASD)</span>
+                <span id="move-speed-readout">1.0x</span>
+              </div>
+              <input id="slider-move-speed" type="range" min="0.2" max="4.0" step="0.1" value="1.0" />
+              <div class="slider-row-head">
+                <span data-i18n="viewer.input.mouseSensitivity">Sensibilidad del ratón</span>
+                <span id="mouse-sensitivity-readout">1.0x</span>
+              </div>
+              <input id="slider-mouse-sensitivity" type="range" min="0.1" max="2.5" step="0.05" value="1.0" />
+            </div>
+
+            <div id="street-panel" class="sidebar-control-card" style="display:none; flex-direction:column; gap:8px; font-size:11px; color:var(--muted); line-height:1.45;">
+              <div class="slider-row-head">
+                <span data-i18n="viewer.street.progress">Progreso del tramo</span><span id="progress-readout">0%</span>
+              </div>
+              <span data-i18n="viewer.street.help">WASD o flechas para andar · Mayús para ir rápido · arrastrar o stick derecho para mirar · rueda: zoom (campo de visión) · E/Q o espacio/ctrl para subir y bajar · R: girar 180° · Esc: volver a la vista aérea.</span>
+            </div>
+
+            <div id="pad-panel" class="sidebar-control-card">
+              <div class="slider-row-head">
+                <span id="pad-status" data-i18n="viewer.input.none">Sin mando conectado</span>
+                <button class="mini-ghost-btn" id="btn-wheel-calibrate" type="button" data-i18n="viewer.input.calibrate">Calibrar volante</button>
+              </div>
+              <div class="slider-row-head">
+                <span data-i18n="viewer.input.deadzone">Zona muerta</span>
+                <span id="pad-deadzone-readout">0.10</span>
+              </div>
+              <input id="pad-deadzone" type="range" min="0" max="0.4" step="0.01" value="0.10" />
+              <div class="slider-row-head">
+                <span data-i18n="viewer.input.sensitivity">Sensibilidad</span>
+                <span id="pad-sensitivity-readout">1.0x</span>
+              </div>
+              <input id="pad-sensitivity" type="range" min="0.4" max="2.5" step="0.05" value="1.0" />
+            </div>
+
+            <button class="neu-action-btn" id="btn-set-spawn-here" type="button" data-i18n="side.spawn" data-i18n-title="side.spawn.title" title="Fijar AC_START_0, AC_PIT_0 y HOTLAP_START en la posición y rumbo actuales de la cámara 3D">Fijar Salida / Boxes aquí</button>
+            <button class="neu-action-btn" id="btn-toggle-aids" type="button" data-i18n="side.aids.off" data-i18n-title="side.aids.title" title="Mostrar u ocultar la capa de ayuda (trazado de la IA, calles conducibles y balizas); no forma parte del .kn5 y arranca apagada para no tapar las calles">Ayudas: Ocultas</button>
+            <button class="neu-action-btn" id="btn-toggle-roads-overlay" type="button" data-i18n="side.roads.on" data-i18n-title="side.roads.title" title="Mostrar u ocultar el resaltado azul de calles conducibles en Vista Aérea">Calles Conducibles: Visibles</button>
+
+            <div class="sidebar-control-card">
+              <div class="slider-row-head" style="margin-bottom:6px;">
+                <span data-i18n="side.tod">Hora del día / Iluminación AC</span>
+              </div>
+              <div class="segmented" id="tod-selector">
+                <button class="seg-btn active" type="button" data-tod="day" data-i18n="side.tod.day">Día</button>
+                <button class="seg-btn" type="button" data-tod="sunset" data-i18n="side.tod.sunset">Atardecer</button>
+                <button class="seg-btn" type="button" data-tod="night" data-i18n="side.tod.night">Noche</button>
+              </div>
+            </div>
+
+            <button class="neu-action-btn" id="btn-open-gsv" type="button" data-i18n-title="side.gsv.title" title="Abrir esta ubicación y rumbo en Google Street View Real 360">Google Street View Real 360</button>
+          </div>
+
+          <!-- 2D Map / Track Configuration Accordions (shown when activeView === 'map') -->
+          <div id="sidebar-2d-controls" class="sidebar-2d-controls">
+          <!-- Accordion 1: Modo de trazado -->
+          <div class="acc-group">
+            <button class="acc-header" type="button">
+              <span data-i18n="side.mode">Modo de trazado</span>
+              <span class="acc-count">3</span>
+              <svg class="acc-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="acc-body">
+              <button class="acc-subheader" type="button">
+                <span data-i18n="side.mode.kind">Tipo de circuito</span>
+                <span class="acc-count">3</span>
+                <svg class="acc-chev" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div id="mode-selector">
+                <button class="action-row seg-btn active" type="button" data-mode="rally">
+                  <span class="action-glyph warm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 18c4-5 3-9 8-12 4-2 5 3 8-2" />
+                    </svg>
+                  </span>
+                  <span class="action-copy">
+                    <strong>Rally A - B</strong>
+                    <small data-i18n="side.mode.rally.sub">Tramo punto a punto con crono y pancartas</small>
+                  </span>
+                  <span class="led-dot blue"></span>
+                </button>
+                <button class="action-row seg-btn" type="button" data-mode="circuit">
+                  <span class="action-glyph">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 6h7a5 5 0 0 1 0 10H9a4 4 0 0 1-4-4V8a2 2 0 0 1 2-2z" />
+                    </svg>
+                  </span>
+                  <span class="action-copy">
+                    <strong data-i18n="side.mode.circuit">Circuito cerrado</strong>
+                    <small data-i18n="side.mode.circuit.sub">Parrilla configurable, boxes y bucle</small>
+                  </span>
+                </button>
+                <button class="action-row seg-btn" type="button" data-mode="freeroam">
+                  <span class="action-glyph green">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 3v18M3 12h18" />
+                    </svg>
+                  </span>
+                  <span class="action-copy">
+                    <strong>Free Roam</strong>
+                    <small data-i18n="side.mode.free.sub">Mundo abierto con todas las calles</small>
+                  </span>
+                </button>
+              </div>
+              <div class="route-strategy-card" id="route-strategy-card">
+                <div class="slider-row-head">
+                  <span data-i18n="side.style">Estilo automático</span>
+                  <button class="mini-ghost-btn" id="btn-auto-trace-route" type="button" data-i18n="side.style.trace" data-i18n-title="side.style.trace.title" title="Generar ruta automática editable dentro de la zona">Auto-trazar</button>
+                </div>
+                <div class="segmented segmented-4" id="route-style-selector">
+                  <button class="seg-btn active" type="button" data-style="auto" data-i18n="side.style.auto">Auto</button>
+                  <button class="seg-btn" type="button" data-style="full_road" data-i18n="side.style.road">Carretera</button>
+                  <button class="seg-btn" type="button" data-style="urban_circuit" data-i18n="side.style.urban">Urbano</button>
+                  <button class="seg-btn" type="button" data-style="mixed_gravel" data-i18n="side.style.mixed">Mixto</button>
+                </div>
+                <small class="route-style-hint" id="route-style-hint" data-i18n="side.style.auto.hint">Equilibrado para carreteras del área actual.</small>
+                <div class="share-code-row">
+                  <button class="mini-ghost-btn" id="btn-copy-code" type="button" title="Copia el código de la pista actual para pasárselo a alguien" data-i18n-title="share.copy.title" data-i18n="share.copy">Copiar código</button>
+                  <button class="mini-ghost-btn" id="btn-paste-code" type="button" title="Pega un código compartido y la app pone el modo y los puntos" data-i18n-title="share.paste.title" data-i18n="share.paste">Pegar código</button>
+                </div>
+              </div>
+              <div class="grid-slots-row">
+                <div class="grid-slots-copy">
+                  <strong data-i18n="side.grid">Parrilla / Boxes (coches)</strong>
+                  <small id="grid-slots-hint" data-i18n="side.grid.hint">Salidas AC_START y boxes AC_PIT (1-64)</small>
+                </div>
+                <div class="grid-stepper" role="group" data-i18n-aria="side.grid.group" aria-label="Coches en parrilla y boxes">
+                  <button class="grid-step-btn" id="btn-grid-dec" type="button" data-i18n-title="side.grid.dec" title="Reducir parrilla" aria-label="Reducir parrilla">-</button>
+                  <input class="grid-step-input" id="grid-cars-input" type="number" min="1" max="64" step="1" value="2" data-i18n-aria="side.grid.count" aria-label="Número de coches en parrilla y boxes" />
+                  <button class="grid-step-btn" id="btn-grid-inc" type="button" data-i18n-title="side.grid.inc" title="Aumentar parrilla" aria-label="Aumentar parrilla">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buscador de tramos: la caja y los filtros opcionales -->
+          <div class="acc-group" id="stage-search-group">
+            <button class="acc-header" type="button">
+              <span data-i18n="stage.title">Buscar tramos</span>
+              <span class="acc-count">5</span>
+              <svg class="acc-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="acc-body">
+              <div class="stage-search-card">
+                <small class="stage-hint" data-i18n="stage.hint">Marca una caja y pide el tramo que quieras: firme, longitud, curvas, desnivel y pueblos. Cuantos más filtros pongas, más se ajusta; sin ninguno propone variedad.</small>
+
+                <div class="slider-row-head">
+                  <span data-i18n="stage.surface">Firme</span>
+                  <span id="stage-surface-readout"></span>
+                </div>
+                <div class="segmented segmented-4" id="stage-surface">
+                  <button class="seg-btn active" type="button" data-stage-surface="any" data-i18n="stage.surface.any">Cualquiera</button>
+                  <button class="seg-btn" type="button" data-stage-surface="asphalt" data-i18n="stage.surface.asphalt">Asfalto</button>
+                  <button class="seg-btn" type="button" data-stage-surface="dirt" data-i18n="stage.surface.dirt">Tierra</button>
+                  <button class="seg-btn" type="button" data-stage-surface="mixed" data-i18n="stage.surface.mixed">Mixto</button>
+                </div>
+
+                <div class="slider-row-head">
+                  <span data-i18n="stage.length">Longitud</span>
+                  <span id="stage-length-readout" data-i18n="stage.length.any">Cualquiera</span>
+                </div>
+                <input class="stage-range" id="stage-km-min" type="range" min="3" max="30" step="1" value="5" disabled data-i18n-aria="stage.length.min" aria-label="Longitud mínima en kilómetros" />
+                <input class="stage-range" id="stage-km-max" type="range" min="3" max="30" step="1" value="15" disabled data-i18n-aria="stage.length.max" aria-label="Longitud máxima en kilómetros" />
+                <div class="stage-length-actions">
+                  <small class="stage-hint" data-i18n="stage.length.hint">Mueve los controles para pedir un rango; «Cualquiera» lo quita.</small>
+                  <button class="mini-ghost-btn active" id="btn-stage-length-any" type="button" data-i18n="stage.length.any">Cualquiera</button>
+                </div>
+
+                <div class="slider-row-head">
+                  <span data-i18n="stage.corners">Curvas</span>
+                  <span id="stage-corners-readout"></span>
+                </div>
+                <div class="segmented segmented-4" id="stage-corners">
+                  <button class="seg-btn active" type="button" data-stage-corners="any" data-i18n="stage.corners.any">Cualquiera</button>
+                  <button class="seg-btn" type="button" data-stage-corners="fast" data-i18n="stage.corners.fast">Rápido</button>
+                  <button class="seg-btn" type="button" data-stage-corners="medium" data-i18n="stage.corners.medium">Medio</button>
+                  <button class="seg-btn" type="button" data-stage-corners="twisty" data-i18n="stage.corners.twisty">Revirado</button>
+                </div>
+
+                <div class="slider-row-head">
+                  <span data-i18n="stage.relief">Desnivel</span>
+                  <span id="stage-relief-readout"></span>
+                </div>
+                <div class="segmented segmented-4" id="stage-relief">
+                  <button class="seg-btn active" type="button" data-stage-relief="any" data-i18n="stage.relief.any">Cualquiera</button>
+                  <button class="seg-btn" type="button" data-stage-relief="flat" data-i18n="stage.relief.flat">Llano</button>
+                  <button class="seg-btn" type="button" data-stage-relief="medium" data-i18n="stage.relief.medium">Medio</button>
+                  <button class="seg-btn" type="button" data-stage-relief="mountain" data-i18n="stage.relief.mountain">Montaña</button>
+                </div>
+
+                <div class="slider-row-head">
+                  <span data-i18n="stage.villages">Pueblos</span>
+                  <span id="stage-villages-readout"></span>
+                </div>
+                <div class="segmented" id="stage-villages">
+                  <button class="seg-btn active" type="button" data-stage-villages="any" data-i18n="stage.villages.any">Cualquiera</button>
+                  <button class="seg-btn" type="button" data-stage-villages="avoid" data-i18n="stage.villages.avoid">Evitar</button>
+                  <button class="seg-btn" type="button" data-stage-villages="allow" data-i18n="stage.villages.allow">Permitir</button>
+                </div>
+
+                <button class="neu-action-btn" id="btn-stage-search" type="button" data-i18n="stage.search">Buscar tramos</button>
+                <div class="stage-results" id="stage-results"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Perfil de recursos -->
+          <div class="acc-group">
+            <button class="acc-header" type="button">
+              <span data-i18n="side.profile">Perfil de recursos</span>
+              <span class="acc-count">3</span>
+              <svg class="acc-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="acc-body">
+              <button class="acc-subheader" type="button">
+                <span data-i18n="profile.title">Carga del PC</span>
+                <span class="acc-count">3</span>
+                <svg class="acc-chev" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div id="profile-list">
+                <button class="action-row profile-option" type="button" data-profile="low">
+                  <span class="action-glyph green">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                      <path d="M5 19a9 9 0 0 1 14 0" />
+                    </svg>
+                  </span>
+                  <span class="action-copy">
+                    <strong data-i18n="profile.low.name">Tranquilo</strong>
+                    <small data-i18n="profile.low.hint">Misma pista · El PC trabaja menos, tarda más</small>
+                  </span>
+                  <span class="row-meta-tag" id="est-low-meta">—</span>
+                </button>
+                <button class="action-row profile-option active" type="button" data-profile="medium">
+                  <span class="action-glyph">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v18M4 7h16M7 7l-3 7h6l-3-7zM17 7l-3 7h6l-3-7z" />
+                    </svg>
+                  </span>
+                  <span class="action-copy">
+                    <strong data-i18n="profile.medium.name">Equilibrado</strong>
+                    <small data-i18n="profile.medium.hint">Misma pista · Carga y tiempo intermedios</small>
+                  </span>
+                  <span class="row-meta-tag" id="est-med-meta">—</span>
+                </button>
+                <button class="action-row profile-option" type="button" data-profile="fast">
+                  <span class="action-glyph warm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                    </svg>
+                  </span>
+                  <span class="action-copy">
+                    <strong data-i18n="profile.fast.name">A tope</strong>
+                    <small data-i18n="profile.fast.hint">Misma pista · El PC a fondo, tarda menos</small>
+                  </span>
+                  <span class="row-meta-tag" id="est-fast-meta">—</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 3: Simulador y datos -->
+          <div class="acc-group">
+            <button class="acc-header" type="button">
+              <span data-i18n="side.sim">Simulador y datos</span>
+              <span class="acc-count">4</span>
+              <svg class="acc-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="acc-body">
+              <button class="acc-subheader" type="button">
+                <span data-i18n="side.sim.sub">Fuentes, motor y ventana</span>
+                <span class="acc-count">4</span>
+                <svg class="acc-chev" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+
+              <!-- Custom Simulator Picker -->
+              <div class="fd-dropdown" id="sim-dropdown" data-value="ac" style="width:100%;">
+                <button class="action-row" id="sim-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="action-glyph violet">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="12" rx="2" />
+                      <path d="M8 20h8M12 16v4" />
+                    </svg>
+                  </span>
+                  <span class="action-copy">
+                    <strong id="sim-label">Assetto Corsa (2014)</strong>
+                    <small id="sim-detail" data-i18n="side.sim.ac.sub">Exportador nativo .kn5 v5 + fast_lane.ai</small>
+                  </span>
+                  <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="fd-dropdown-menu align-right" id="sim-menu" role="listbox" style="width:100%;">
+                  <button class="fd-menu-item selected" type="button" data-value="ac" data-detail="side.sim.ac.sub">
+                    <span class="led-dot blue"></span>
+                    <span>Assetto Corsa (2014)<small data-i18n="side.sim.ac.sub">Exportador nativo .kn5 v5 + fast_lane.ai</small></span>
+                  </button>
+                  <!-- Oculto hasta que el juego admita mods de forma oficial. -->
+                  <button class="fd-menu-item" hidden style="display:none" type="button" data-value="ac-rally" data-detail="side.sim.rally.sub">
+                    <span class="led-dot warm"></span>
+                    <span>Assetto Corsa Rally (Experimental)<small data-i18n="side.sim.rally.sub">Formato experimental (Próximamente)</small></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="action-row" id="row-toggle-online">
+                <span class="action-glyph green">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                  </svg>
+                </span>
+                <span class="action-copy">
+                  <strong data-i18n="side.online">Datos reales Online (OSM + IGN)</strong>
+                  <small data-i18n="side.online.sub">Calles Overpass + LiDAR MDT05 España</small>
+                </span>
+                <label class="fd-switch" data-i18n-aria="side.online.aria" aria-label="Activar datos reales online">
+                  <input id="toggle-online" type="checkbox" checked />
+                  <span class="fd-switch-knob"></span>
+                </label>
+              </div>
+
+              <!-- In-game streaming: an idea, never tried in the game. Hidden until somebody takes it on (docs/ARCHITECTURE.md). -->
+                <div style="display:none" class="action-row" id="row-toggle-csp">
+                <span class="action-glyph warm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                  </svg>
+                </span>
+                <span class="action-copy">
+                  <strong>Live Streaming CSP Lua</strong>
+                  <small data-i18n="side.live.sub">Carga dinámica de celdas con script.lua</small>
+                </span>
+                <label class="fd-switch" data-i18n-aria="side.live.aria" aria-label="Activar Live Streaming CSP Lua">
+                  <input id="toggle-live-csp" type="checkbox" />
+                  <span class="fd-switch-knob"></span>
+                </label>
+              </div>
+
+              <div class="action-row" id="row-toggle-ficha-meta">
+                <span class="action-glyph">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.4-7.4V4h9.2l8.2 8.2a2 2 0 0 1 0 1.2z" />
+                    <circle cx="8.5" cy="8.5" r="1.3" />
+                  </svg>
+                </span>
+                <span class="action-copy">
+                  <strong data-i18n="card.meta.title">Ciudad, etiquetas y descripción</strong>
+                  <small data-i18n="card.meta.hint">La ficha de Content Manager lleva la marca TerraCorsa igualmente</small>
+                </span>
+                <label class="fd-switch" data-i18n-aria="card.meta.title">
+                  <input id="toggle-ficha-metadata" type="checkbox" checked />
+                  <span class="fd-switch-knob"></span>
+                </label>
+              </div>
+
+              <button class="action-row" id="btn-toggle-win-style" type="button">
+                <span class="action-glyph">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M3 9h18" />
+                  </svg>
+                </span>
+                <span class="action-copy">
+                  <strong data-i18n="win.controls">Controles de ventana</strong>
+                  <small id="win-style-label" data-i18n="settings.general.windowControls.flow">Flow (Derecha)</small>
+                </span>
+              </button>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Always-visible pinned export & live streaming action dock -->
+        <section class="library-action-dock" data-i18n-aria="live.group" aria-label="Acciones de generación y daemon">
+          <div class="live-daemon-card hidden" id="live-daemon-card">
+            <div class="live-daemon-head">
+              <span class="led-dot blue" id="live-daemon-dot" aria-hidden="true"></span>
+              <strong id="live-daemon-status" data-i18n="live.status.ready">Daemon HTTP listo (500m x 500m · 3x3 + 12s)</strong>
+            </div>
+            <div class="live-daemon-meta" id="live-daemon-meta">—</div>
+            <div class="live-daemon-actions">
+              <button class="live-daemon-btn" id="btn-live-tray" type="button" data-i18n="live.tray">
+                Activar Daemon en Bandeja / 2º Plano
+              </button>
+              <button class="live-daemon-btn subtle hidden" id="btn-live-restore" type="button" data-i18n="win.restore" data-i18n-title="live.restore.title" title="Restaurar ventana y vista 3D">
+                Restaurar
+              </button>
+            </div>
+          </div>
+
+          <div class="dock-actions-grid">
+            <button class="dock-action-btn" id="btn-preview-only" type="button" data-i18n-title="dock.preview.title" title="Genera malla 3D, spline AI y Street View">
+              <span class="action-glyph">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                  <circle cx="12" cy="12" r="2.2" />
+                </svg>
+              </span>
+              <span class="dock-action-copy">
+                <strong data-i18n="dock.preview">Vista previa 3D</strong>
+                <small data-i18n="dock.preview.sub">Malla + Street View</small>
+              </span>
+            </button>
+
+            <button class="dock-action-btn" id="btn-build-preview" type="button" data-i18n-title="dock.export.title" title="Construye archivos .kn5 del tramo actual">
+              <span class="action-glyph violet">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                </svg>
+              </span>
+              <span class="dock-action-copy">
+                <strong data-i18n="dock.export">Exportar .KN5</strong>
+                <small data-i18n="dock.export.sub">Paquete temporal</small>
+              </span>
+            </button>
+
+            <button class="dock-action-btn primary" id="btn-install-ac" type="button" data-i18n-title="dock.install.title" title="Instala directamente en content/tracks/">
+              <span class="action-glyph green">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 3v18M5 4h11l-2 4 2 4H5" />
+                </svg>
+              </span>
+              <span class="dock-action-copy">
+                <strong data-i18n="dock.install">Instalar en AC</strong>
+                <small data-i18n="dock.install.sub">Generar circuito en content/tracks/</small>
+              </span>
+            </button>
+          </div>
+
+          <input class="neu-inset-field dock-tracks-input" id="ac-tracks-dir" type="text" value="" data-i18n-placeholder="dock.dir.placeholder" data-i18n-aria="dock.dir.aria" placeholder="Carpeta assettocorsa/content/tracks/..." aria-label="Carpeta content/tracks de Assetto Corsa" />
+
+          <div class="status-frame">
+            <div class="status-frame-head">
+              <span data-i18n="log.title">Registro de actividad</span>
+              <div class="status-frame-actions">
+                <button class="status-copy-btn" id="btn-log-clear" type="button" data-i18n="log.clear.button" data-i18n-title="log.clear.title" title="Vacía la lista que se ve aquí; el registro guardado en disco se conserva">Vaciar</button>
+                <button class="status-copy-btn" id="btn-log-path" type="button" data-i18n="log.path.button" data-i18n-title="log.path.title" title="Copia la ruta del registro que se guarda en disco">Ruta</button>
+                <button class="status-copy-btn" id="btn-copy-log" type="button" data-i18n="log.copy" data-i18n-title="log.copy.title" title="Copiar todo el registro">Copiar</button>
+              </div>
+            </div>
+            <textarea id="status-box" class="status-box" readonly spellcheck="false" data-i18n="log.welcome" data-i18n-aria="log.title" aria-label="Registro de actividad">Listo. Busca un pueblo arriba, elige la zona en el mapa y pulsa Vista previa 3D.</textarea>
+          </div>
+        </section>
+
+        <footer class="library-foot">
+          <div class="library-foot-left">
+            <span class="led-dot blue" aria-hidden="true"></span>
+            <span id="panel-status-text" data-i18n="run.ready">Listo para exportar a Assetto Corsa</span>
+          </div>
+          <span class="library-foot-count" id="cores-badge">18</span>
+        </footer>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Settings panel: 2-column desktop layout with 5 sections -->
+  <div class="settings-overlay hidden" id="settings-panel">
+    <div class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <header class="settings-head">
+        <div class="settings-head-copy">
+          <h2 id="settings-modal-title" data-i18n="settings.title">Ajustes</h2>
+          <p data-i18n="settings.subtitle">Preferencias, calidad del terreno, caché, regiones y diagnóstico</p>
+        </div>
+        <button class="settings-close" id="btn-settings-close" type="button" data-i18n-title="settings.close" data-i18n-aria="settings.close" title="Cerrar ajustes" aria-label="Cerrar ajustes">
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 3l6 6M9 3l-6 6" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <nav class="settings-sidebar" role="tablist" data-i18n-aria="settings.sections" aria-label="Secciones de ajustes">
+          <button class="settings-nav-btn active" type="button" role="tab" aria-selected="true" data-settings-section="general">
+            <span class="settings-nav-label" data-i18n="settings.nav.general">General</span>
+          </button>
+          <button class="settings-nav-btn" type="button" role="tab" aria-selected="false" data-settings-section="quality">
+            <span class="settings-nav-label" data-i18n="settings.nav.quality">Calidad</span>
+          </button>
+          <button class="settings-nav-btn" type="button" role="tab" aria-selected="false" data-settings-section="cache">
+            <span class="settings-nav-label" data-i18n="settings.nav.cache">Caché y datos</span>
+          </button>
+          <button class="settings-nav-btn" type="button" role="tab" aria-selected="false" data-settings-section="regions">
+            <span class="settings-nav-label" data-i18n="settings.nav.regions">Regiones sin conexión</span>
+          </button>
+          <button class="settings-nav-btn" type="button" role="tab" aria-selected="false" data-settings-section="advanced">
+            <span class="settings-nav-label" data-i18n="settings.nav.advanced">Avanzado</span>
+          </button>
+        </nav>
+
+        <div class="settings-scroll">
+          <!-- 1. General -->
+          <section class="settings-pane active" data-settings-pane="general" role="tabpanel">
+            <div class="settings-section-head">
+              <h3 data-i18n="settings.general.title">General</h3>
+            </div>
+            <p class="settings-hint" data-i18n="settings.general.subtitle">
+              Idioma de la interfaz, estilo de ventana y actualizaciones en segundo plano.
+            </p>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.general.language">Idioma de la interfaz</div>
+              <div class="segmented" id="lang-selector">
+                <button class="seg-btn active" type="button" data-lang="es" data-i18n="settings.general.language.es">Español</button>
+                <button class="seg-btn" type="button" data-lang="en" data-i18n="settings.general.language.en">English</button>
+              </div>
+              <p class="settings-hint" data-i18n="settings.general.language.hint">Cambia el idioma de los menús, ajustes y avisos al instante.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.general.windowControls">Controles de ventana</div>
+              <div class="segmented" id="win-style-settings-selector">
+                <button class="seg-btn active" type="button" data-win-style="flow" data-i18n="settings.general.windowControls.flow">Flow (Derecha)</button>
+                <button class="seg-btn" type="button" data-win-style="cupertino" data-i18n="settings.general.windowControls.cupertino">Cupertino (Izquierda)</button>
+              </div>
+              <p class="settings-hint" data-i18n="settings.general.windowControls.hint">Elige en qué lado de la barra aparecen los botones de minimizar, maximizar y cerrar.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.general.updatePeriod">Actualización de regiones</div>
+              <div class="segmented" id="update-period-selector">
+                <button class="seg-btn" type="button" data-period="never" data-i18n="settings.general.updatePeriod.never">Nunca</button>
+                <button class="seg-btn" type="button" data-period="weekly" data-i18n="settings.general.updatePeriod.weekly">Semanal</button>
+                <button class="seg-btn active" type="button" data-period="monthly" data-i18n="settings.general.updatePeriod.monthly">Mensual</button>
+              </div>
+              <p class="settings-hint" data-i18n="settings.general.updatePeriod.hint">Se comprueba en segundo plano, como mucho una vez al día.</p>
+            </div>
+          </section>
+
+          <!-- 2. Calidad -->
+          <section class="settings-pane" data-settings-pane="quality" role="tabpanel" hidden>
+            <div class="settings-section-head">
+              <h3 data-i18n="settings.quality.title">Calidad</h3>
+            </div>
+            <p class="settings-hint" data-i18n="settings.quality.subtitle">
+              Ajustes de detalle para vista previa y exportación. Los valores por defecto mantienen el comportamiento habitual.
+            </p>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.quality.photo">Resolución de foto junto a la ruta</div>
+              <div class="segmented" id="photo-resolution-selector">
+                <button class="seg-btn active" type="button" data-resolution="normal" data-i18n="settings.quality.photo.normal">Normal (nivel 16 · ~0,45 m/px)</button>
+                <button class="seg-btn disabled" type="button" data-resolution="high" disabled aria-disabled="true">
+                  <span data-i18n="settings.quality.photo.high">Alta (nivel 17 · ~0,22 m/px)</span>
+                  <span class="seg-soon-tag" data-i18n="settings.quality.photo.soon">Próximamente</span>
+                </button>
+              </div>
+              <p class="settings-hint" id="photo-res-extra-note"></p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.quality.trees">Densidad de árboles</div>
+              <div class="segmented" id="tree-density-selector">
+                <button class="seg-btn" type="button" data-density="low" data-i18n="settings.quality.trees.low">Baja (0,5×)</button>
+                <button class="seg-btn active" type="button" data-density="normal" data-i18n="settings.quality.trees.normal">Normal (1,0×)</button>
+                <button class="seg-btn" type="button" data-density="high" data-i18n="settings.quality.trees.high">Alta (2,0×)</button>
+              </div>
+              <p class="settings-hint" data-i18n="settings.quality.trees.hint">Escala el presupuesto y el paso de colocación de árboles en bosques y bordes.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.quality.horizon">Radio del horizonte</div>
+              <div class="segmented" id="horizon-km-selector">
+                <button class="seg-btn" type="button" data-horizon="1" data-i18n="settings.quality.horizon.1">1 km</button>
+                <button class="seg-btn" type="button" data-horizon="3" data-i18n="settings.quality.horizon.3">3 km</button>
+                <button class="seg-btn" type="button" data-horizon="5" data-i18n="settings.quality.horizon.5">5 km</button>
+                <button class="seg-btn" type="button" data-horizon="8" data-i18n="settings.quality.horizon.8">8 km</button>
+                <button class="seg-btn active" type="button" data-horizon="12" data-i18n="settings.quality.horizon.12">12 km</button>
+              </div>
+              <p class="settings-hint" data-i18n="settings.quality.horizon.hint">Distancia del anillo exterior de relieve y foto alrededor del corredor.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-switch-row">
+                <label class="fd-switch" data-i18n-aria="settings.quality.official" aria-label="Completar con la red oficial de carreteras (IGN, España)">
+                  <input id="toggle-official-roads" type="checkbox" />
+                  <span class="fd-switch-knob"></span>
+                </label>
+                <span data-i18n="settings.quality.official">Completar con la red oficial de carreteras (IGN, España)</span>
+              </div>
+              <p class="settings-hint" data-i18n="settings.quality.official.hint">Añade carriles y firme donde OpenStreetMap no los trae. La primera vez en cada zona tarda más.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-switch-row">
+                <label class="fd-switch" data-i18n-aria="settings.quality.catastro" aria-label="Completar edificios con el Catastro">
+                  <input id="toggle-catastro-buildings" type="checkbox" />
+                  <span class="fd-switch-knob"></span>
+                </label>
+                <span data-i18n="settings.quality.catastro">Completar edificios con el Catastro</span>
+              </div>
+              <p class="settings-hint" data-i18n="settings.quality.catastro.hint">Añade las casas que OpenStreetMap no tiene, con su huella y sus plantas. La primera vez en cada zona tarda más; después sale de la caché.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-switch-row">
+                <label class="fd-switch" data-i18n-aria="settings.quality.surfaceCore" aria-label="Superficie nueva (experimental): suelo y carretera en una sola malla">
+                  <input id="toggle-surface-core" type="checkbox" />
+                  <span class="fd-switch-knob"></span>
+                </label>
+                <span data-i18n="settings.quality.surfaceCore">Superficie nueva (experimental): suelo y carretera en una sola malla</span>
+              </div>
+              <p class="settings-hint" data-i18n="settings.quality.surfaceCore.hint">Sustituye el suelo y la carretera separados por una única malla continua por loseta. Viene activada; desactívala para comparar con la superficie clásica.</p>
+            </div>
+          </section>
+
+          <!-- 3. Caché y datos -->
+          <section class="settings-pane" data-settings-pane="cache" role="tabpanel" hidden>
+            <div class="settings-section-head">
+              <h3 data-i18n="settings.cache.title">Caché y datos</h3>
+              <span class="settings-badge" id="cache-total-badge">—</span>
+            </div>
+            <p class="settings-hint" data-i18n="settings.cache.subtitle">
+              Espacio ocupado por datos descargados, límite automático, ubicación y texturas.
+            </p>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.cache.usage">Uso actual</div>
+              <div class="cache-rows" id="cache-rows"></div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.cache.limit">Límite automático de caché</div>
+              <div class="fd-dropdown" id="cache-limit-dropdown" data-value="none" style="width:100%;">
+                <button class="fd-pill-trigger" id="cache-limit-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" style="width:100%; justify-content:space-between;">
+                  <span class="label" id="cache-limit-label" data-i18n="settings.cache.limit.none">Sin límite</span>
+                  <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="fd-dropdown-menu" id="cache-limit-menu" role="listbox" style="width:100%;">
+                  <button class="fd-menu-item selected" type="button" data-value="none"><span data-i18n="settings.cache.limit.none">Sin límite</span></button>
+                  <button class="fd-menu-item" type="button" data-value="2048"><span data-i18n="settings.cache.limit.2gb">2 GB</span></button>
+                  <button class="fd-menu-item" type="button" data-value="5120"><span data-i18n="settings.cache.limit.5gb">5 GB</span></button>
+                  <button class="fd-menu-item" type="button" data-value="10240"><span data-i18n="settings.cache.limit.10gb">10 GB</span></button>
+                  <button class="fd-menu-item" type="button" data-value="25600"><span data-i18n="settings.cache.limit.25gb">25 GB</span></button>
+                </div>
+              </div>
+              <p class="settings-hint" data-i18n="settings.cache.limit.hint">Cuando se supera, se podan primero las fotos aéreas y relieves más antiguos. Las regiones descargadas no se borran automáticamente.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.cache.path">Carpeta de caché</div>
+              <div class="settings-path-row">
+                <div class="settings-cache-path" id="cache-path">—</div>
+                <button class="region-mini-btn" id="btn-cache-open" type="button" data-i18n="settings.cache.path.open">Abrir carpeta</button>
+              </div>
+              <div class="settings-input-row">
+                <input class="settings-input" id="cache-dir-input" type="text" spellcheck="false" autocomplete="off" data-i18n-placeholder="settings.cache.path.placeholder" placeholder="/ruta/a/terracorsa-cache" />
+                <button class="neu-action-btn" id="btn-cache-apply" type="button" data-i18n="settings.cache.path.apply">Guardar ruta</button>
+                <button class="neu-action-btn subtle" id="btn-cache-reset" type="button" data-i18n="settings.cache.path.reset">Restablecer</button>
+              </div>
+              <p class="settings-hint" data-i18n="settings.cache.path.warning">Cambiar esta ruta no mueve ni borra los datos anteriores: siguen donde estaban. Se aplicará en el próximo arranque.</p>
+              <div class="settings-status-note hidden" id="cache-dir-feedback"></div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.cache.saveToggles">Qué guardar en caché</div>
+              <div class="settings-switch-row">
+                <label class="fd-switch" data-i18n-aria="settings.cache.saveOrtho" aria-label="Guardar fotos aéreas en caché">
+                  <input id="toggle-cache-ortho" type="checkbox" checked />
+                  <span class="fd-switch-knob"></span>
+                </label>
+                <span data-i18n="settings.cache.saveOrtho">Guardar fotos aéreas en caché</span>
+              </div>
+              <div class="settings-switch-row">
+                <label class="fd-switch" data-i18n-aria="settings.cache.saveElevation" aria-label="Guardar datos de relieve en caché">
+                  <input id="toggle-cache-elevation" type="checkbox" checked />
+                  <span class="fd-switch-knob"></span>
+                </label>
+                <span data-i18n="settings.cache.saveElevation">Guardar datos de relieve en caché</span>
+              </div>
+              <p class="settings-hint" data-i18n="settings.cache.saveToggles.hint">Si desactivas una opción, esos datos se volverán a descargar en cada generación.</p>
+            </div>
+
+            <section class="settings-section" id="textures-section">
+              <div class="settings-section-head">
+                <h3 id="textures-title" data-i18n="textures.title">Texturas fotográficas</h3>
+                <span class="settings-badge" id="textures-summary">—</span>
+              </div>
+              <p class="settings-hint" id="textures-hint" data-i18n="textures.hint">
+                Fotografías CC0 de asfalto, grava, acera, tejado, hormigón, hierba y fachada. Se
+                descargan una sola vez, de una en una, y se quedan en la caché: al generar se usan
+                sin conexión.
+              </p>
+
+              <div class="settings-block">
+                <div class="settings-block-title">
+                  <span id="textures-block-title" data-i18n="textures.block.download">Descarga</span>
+                  <span class="settings-note" id="textures-size">—</span>
+                </div>
+
+                <div class="region-queue" id="textures-queue" hidden>
+                  <div class="region-queue-head">
+                    <span id="textures-queue-label" data-i18n="textures.queue.label">Descargando…</span>
+                    <span id="textures-progress-percent">0%</span>
+                  </div>
+                  <div class="region-progress"><span class="region-progress-fill" id="textures-progress-fill"></span></div>
+                  <div class="region-queue-note" id="textures-queue-note" data-i18n="textures.queue.idle">Preparando la descarga…</div>
+                </div>
+
+                <div class="texture-grid" id="textures-assets"></div>
+
+                <div class="texture-error hidden" id="textures-error">
+                  <span id="textures-error-text">—</span>
+                  <button class="region-mini-btn" id="btn-textures-retry" type="button" data-i18n="textures.retry">Reintentar</button>
+                </div>
+
+                <div class="texture-actions">
+                  <button class="neu-action-btn" id="btn-textures-download" type="button" data-i18n="textures.download">Descargar</button>
+                  <button class="neu-action-btn subtle" id="btn-textures-remove" type="button" data-i18n="textures.remove">Quitar</button>
+                </div>
+
+                <div class="texture-sources" id="textures-sources">—</div>
+              </div>
+
+              <div class="texture-auto">
+                <label class="fd-switch" data-i18n-aria="textures.auto" aria-label="Descargarlas solas la primera vez">
+                  <input id="toggle-textures-auto" type="checkbox" checked />
+                  <span class="fd-switch-knob"></span>
+                </label>
+                <span id="textures-auto-label" data-i18n="textures.auto">Descargarlas solas la primera vez</span>
+              </div>
+            </section>
+          </section>
+
+          <!-- 4. Regiones sin conexión -->
+          <section class="settings-pane" data-settings-pane="regions" role="tabpanel" hidden>
+            <div class="settings-section-head">
+              <h3 data-i18n="settings.regions.title">Regiones sin conexión</h3>
+              <span class="settings-badge" id="regions-summary">—</span>
+            </div>
+            <p class="settings-hint" data-i18n="settings.regions.subtitle">
+              Descarga una región de Geofabrik una vez y podrás generar cualquier zona suya sin
+              conexión.
+            </p>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.regions.whenUncovered">Cuando la zona no está descargada</div>
+              <div class="fd-dropdown" id="when-uncovered-dropdown" data-value="ask" style="width:100%;">
+                <button class="fd-pill-trigger" id="when-uncovered-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" style="width:100%; justify-content:space-between;">
+                  <span class="label" id="when-uncovered-label" data-i18n="settings.regions.whenUncovered.ask">Preguntar</span>
+                  <svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="fd-dropdown-menu" id="when-uncovered-menu" role="listbox" style="width:100%;">
+                  <button class="fd-menu-item selected" type="button" data-value="ask">
+                    <span class="led-dot blue"></span>
+                    <span><span data-i18n="settings.regions.whenUncovered.ask">Preguntar</span><small data-i18n="settings.regions.whenUncovered.askDesc">Avisa con la región y su tamaño antes de bajar nada</small></span>
+                  </button>
+                  <button class="fd-menu-item" type="button" data-value="auto_download">
+                    <span class="led-dot green"></span>
+                    <span><span data-i18n="settings.regions.whenUncovered.auto">Descargar automáticamente</span><small data-i18n="settings.regions.whenUncovered.autoDesc">Baja la región que cubre la zona y genera</small></span>
+                  </button>
+                  <button class="fd-menu-item" type="button" data-value="try_online">
+                    <span class="led-dot warm"></span>
+                    <span><span data-i18n="settings.regions.whenUncovered.online">Probar en línea</span><small data-i18n="settings.regions.whenUncovered.onlineDesc">Intenta Overpass antes de ofrecer la descarga</small></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.regions.downloaded">Descargadas</div>
+              <div class="region-rows" id="regions-installed-list"></div>
+              <div class="settings-empty" id="regions-empty" data-i18n="settings.regions.empty">Todavía no hay ninguna región descargada.</div>
+              <div class="region-queue" id="regions-queue" hidden>
+                <div class="region-queue-head">
+                  <span id="regions-queue-label" data-i18n="regions.queue.idle">Descargando…</span>
+                  <span id="regions-queue-percent">0%</span>
+                </div>
+                <div class="region-progress"><span class="region-progress-fill" id="regions-progress-fill"></span></div>
+                <div class="region-queue-note" id="regions-queue-note">—</div>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title">
+                <span data-i18n="settings.regions.available">Regiones a descargar</span>
+                <span class="settings-note" id="regions-index-note"></span>
+              </div>
+              <div class="region-tree" id="regions-tree">
+                <div class="settings-empty" data-i18n="settings.regions.loading">Cargando el índice de Geofabrik…</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Avanzado -->
+          <section class="settings-pane" data-settings-pane="advanced" role="tabpanel" hidden>
+            <div class="settings-section-head">
+              <h3 data-i18n="settings.advanced.title">Avanzado</h3>
+            </div>
+            <p class="settings-hint" data-i18n="settings.advanced.subtitle">
+              Ubicación de registros diarios, carpetas de trabajo e información del motor.
+            </p>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.advanced.logs">Registro de actividad</div>
+              <div class="settings-path-row">
+                <div class="settings-cache-path" id="adv-log-path">—</div>
+                <button class="region-mini-btn" id="btn-adv-open-logs" type="button" data-i18n="settings.advanced.logs.open">Abrir carpeta de registros</button>
+              </div>
+              <p class="settings-hint" data-i18n="settings.advanced.logs.hint">Fichero del registro diario donde se anotan las fases de generación y red.</p>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.advanced.folders">Carpetas de la aplicación</div>
+              <div class="settings-folder-list">
+                <div class="settings-folder-row">
+                  <div class="settings-folder-copy">
+                    <span class="settings-folder-label" data-i18n="settings.advanced.folder.config">Configuración</span>
+                    <span class="settings-cache-path" id="adv-folder-config">—</span>
+                  </div>
+                  <button class="region-mini-btn" id="btn-adv-open-config" type="button" data-i18n="settings.advanced.folder.open">Abrir</button>
+                </div>
+                <div class="settings-folder-row">
+                  <div class="settings-folder-copy">
+                    <span class="settings-folder-label" data-i18n="settings.advanced.folder.cache">Caché actual</span>
+                    <span class="settings-cache-path" id="adv-folder-cache">—</span>
+                  </div>
+                  <button class="region-mini-btn" id="btn-adv-open-cache" type="button" data-i18n="settings.advanced.folder.open">Abrir</button>
+                </div>
+                <div class="settings-folder-row">
+                  <div class="settings-folder-copy">
+                    <span class="settings-folder-label" data-i18n="settings.advanced.folder.ac">Pistas de Assetto Corsa</span>
+                    <span class="settings-cache-path" id="adv-folder-ac">—</span>
+                  </div>
+                  <button class="region-mini-btn" id="btn-adv-open-ac" type="button" data-i18n="settings.advanced.folder.open">Abrir</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title" data-i18n="settings.advanced.info">Información del motor</div>
+              <div class="settings-info-grid">
+                <div class="settings-info-row">
+                  <span data-i18n="settings.advanced.version">Versión</span>
+                  <strong id="adv-info-version">—</strong>
+                </div>
+                <div class="settings-info-row">
+                  <span data-i18n="settings.advanced.cores">Núcleos lógicos</span>
+                  <strong id="adv-info-cores">—</strong>
+                </div>
+                <div class="settings-info-row">
+                  <span data-i18n="settings.advanced.daemon">Servidor local</span>
+                  <strong id="adv-info-daemon">—</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discreet notice: first-run texture download and the build warning without textures -->
+  <div class="texture-notice hidden" id="texture-notice" role="status">
+    <span class="led-dot blue" id="texture-notice-dot"></span>
+    <span class="texture-notice-text" id="texture-notice-text">—</span>
+    <button class="texture-notice-btn" id="btn-texture-notice-open" type="button" data-i18n="textures.notice.open">Abrir Ajustes</button>
+    <button class="texture-notice-close" id="btn-texture-notice-close" type="button" data-i18n-title="common.close" title="Cerrar" aria-label="Cerrar">
+      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 3l6 6M9 3l-6 6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- "This area is not downloaded" dialog raised by the structured no_osm_data error -->
+  <div class="settings-overlay hidden" id="no-osm-dialog">
+    <div class="settings-card dialog-card" role="dialog" aria-modal="true" data-i18n-aria="regions.dialog.aria" aria-label="Zona sin datos de OSM">
+      <header class="settings-head">
+        <div class="settings-head-copy">
+          <h2 id="no-osm-title" data-i18n="regions.dialog.title">Esta zona no está descargada</h2>
+          <p id="no-osm-subtitle" data-i18n="regions.dialog.subtitle">Sin datos de OSM no se puede generar el tramo</p>
+        </div>
+        <button class="settings-close" id="btn-no-osm-close" type="button" data-i18n-title="common.cancel" title="Cancelar" aria-label="Cancelar">
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 3l6 6M9 3l-6 6" />
+          </svg>
+        </button>
+      </header>
+      <p class="dialog-body" id="no-osm-message">—</p>
+      <div class="dialog-actions">
+        <button class="neu-action-btn" id="btn-no-osm-download" type="button" data-i18n="regions.download.one">Descargar</button>
+        <button class="neu-action-btn" id="btn-no-osm-online" type="button" data-i18n="settings.regions.whenUncovered.online">Probar en línea</button>
+        <button class="neu-action-btn subtle" id="btn-no-osm-cancel" type="button" data-i18n="common.cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- "No elevation data" dialog raised by the structured no_elevation_data error -->
+  <div class="settings-overlay hidden" id="no-elevation-dialog">
+    <div class="settings-card dialog-card" role="dialog" aria-modal="true" data-i18n-aria="elevation.dialog.aria" aria-label="Zona sin datos de relieve">
+      <header class="settings-head">
+        <div class="settings-head-copy">
+          <h2 id="no-elevation-title" data-i18n="elevation.title">Sin datos de relieve para esta zona</h2>
+          <p id="no-elevation-subtitle" data-i18n="elevation.subtitle">Sin relieve real la pista saldría plana</p>
+        </div>
+        <button class="settings-close" id="btn-no-elevation-close" type="button" data-i18n-title="common.cancel" title="Cancelar" aria-label="Cancelar">
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 3l6 6M9 3l-6 6" />
+          </svg>
+        </button>
+      </header>
+      <p class="dialog-body" id="no-elevation-message">—</p>
+      <p class="dialog-hint" id="no-elevation-hint">—</p>
+      <div class="dialog-actions">
+        <button class="neu-action-btn" id="btn-no-elevation-retry" type="button" data-i18n="elevation.retry">Reintentar</button>
+        <button class="neu-action-btn" id="btn-no-elevation-flat" type="button" data-i18n="elevation.flat">Generar en llano igualmente</button>
+        <button class="neu-action-btn subtle" id="btn-no-elevation-cancel" type="button" data-i18n="elevation.cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared track code: paste the text someone else sent -->
+  <div class="settings-overlay hidden" id="share-code-dialog">
+    <div class="settings-card dialog-card" role="dialog" aria-modal="true" data-i18n-aria="share.dialog.title" aria-label="Pegar código">
+      <header class="settings-head">
+        <div class="settings-head-copy">
+          <h2 data-i18n="share.dialog.title">Pegar código</h2>
+          <p data-i18n="share.dialog.hint">Pega el código que te han pasado: la app pone el modo, los puntos y el estilo que traiga.</p>
+        </div>
+        <button class="settings-close" id="btn-share-code-close" type="button" title="Cancelar" data-i18n-title="share.dialog.cancel" aria-label="Cancelar">
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 3l6 6M9 3l-6 6" />
+          </svg>
+        </button>
+      </header>
+      <textarea class="share-code-input" id="share-code-input" spellcheck="false" rows="5" placeholder="terracorsa:v1/tramo/…"></textarea>
+      <p class="dialog-hint share-code-error" id="share-code-error" hidden>—</p>
+      <div class="dialog-actions">
+        <button class="neu-action-btn" id="btn-share-code-apply" type="button" data-i18n="share.dialog.apply">Aplicar</button>
+        <button class="neu-action-btn subtle" id="btn-share-code-cancel" type="button" data-i18n="share.dialog.cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Neumorphic Context Menu (replaces native browser/WebView menu) -->
+  <div class="fd-context-menu" id="fd-context-menu" role="menu"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

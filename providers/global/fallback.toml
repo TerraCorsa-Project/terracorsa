@@ -1,0 +1,60 @@
+# Global fallback — AWS Terrain Tiles (Mapzen Terrarium)
+schema = 1
+id = "global-fallback"
+name = "Global Fallback (AWS Terrain Tiles / Mapzen Terrarium)"
+country = "GLOBAL"
+region_label = "Global"
+priority = 10
+
+[coverage]
+kind = "global"
+bbox = [-85.0, -180.0, 85.0, 180.0]
+
+[[capability]]
+kind = "elevation"
+protocol = "xyz"
+url = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"
+format = "image/png"
+epsg = [3857]
+resolution_m = 30.0
+requests_per_second = 8.0
+concurrency = 2
+max_attempts = 3
+cache_tag = "global"
+attribution = "Terrain Tiles (Mapzen / AWS Open Data), derived from SRTM (NASA/USGS), GMTED2010, ETOPO1, NED/3DEP (USGS), EU-DEM (Copernicus) and other sources"
+checked = "2026-11-19"
+notes = "Universal DEM fallback via Mapzen/AWS Terrarium PNG tiles."
+
+[capability.licence]
+id = "CC-BY-4.0"
+url = "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+redistributable = true
+commercial = true
+share_alike = false
+
+[[capability]]
+kind = "ortho"
+protocol = "wmts"
+url = "https://tiles.maps.eox.at/wmts"
+layer = "s2cloudless_3857"
+style = "default"
+tile_matrix_set = "GoogleMapsCompatible"
+max_zoom = 14
+format = "image/jpeg"
+epsg = [3857]
+resolution_m = 10.0
+requests_per_second = 2.0
+concurrency = 2
+max_attempts = 3
+compose_round = 12
+cache_tag = "global_s2"
+attribution = "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0"
+checked = "2026-12-23"
+notes = "Only the 2016 layer (s2cloudless_3857) is CC BY 4.0, as its abstract in WMTSCapabilities says; later years are not. About 10 m per pixel: colour of the land, no road detail."
+
+[capability.licence]
+id = "CC-BY-4.0"
+url = "https://creativecommons.org/licenses/by/4.0/"
+redistributable = true
+commercial = true
+share_alike = false

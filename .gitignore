@@ -1,0 +1,15 @@
+# Rust
+/target/
+/crates/*/target/
+
+# Paquetes de versión (scripts/empaquetar.sh y .ps1)
+/dist/
+
+# Frontend
+node_modules/
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
