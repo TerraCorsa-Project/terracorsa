@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://terracorsa.org/</loc></url>
+  <url><loc>https://terracorsa.org/como-funciona/</loc></url>
+  <url><loc>https://terracorsa.org/pistas/</loc></url>
+  <url><loc>https://terracorsa.org/guia/</loc></url>
+  <url><loc>https://terracorsa.org/paises/</loc></url>
+  <url><loc>https://terracorsa.org/preguntas/</loc></url>
   <url><loc>https://terracorsa.org/en/</loc></url>
+  <url><loc>https://terracorsa.org/en/how-it-works/</loc></url>
+  <url><loc>https://terracorsa.org/en/roads/</loc></url>
+  <url><loc>https://terracorsa.org/en/guide/</loc></url>
+  <url><loc>https://terracorsa.org/en/countries/</loc></url>
+  <url><loc>https://terracorsa.org/en/questions/</loc></url>
 </urlset>

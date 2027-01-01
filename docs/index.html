@@ -10,21 +10,18 @@
 <link rel="alternate" hreflang="en" href="https://terracorsa.org/en/">
 <link rel="alternate" hreflang="x-default" href="https://terracorsa.org/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TerraCorsa: tu carretera real en Assetto Corsa">
-<meta property="og:description" content="Marca un tramo en el mapa y condúcelo. Gratis, libre y sin cuenta.">
+<meta property="og:title" content="TerraCorsa: carreteras reales como pistas de Assetto Corsa">
+<meta property="og:description" content="Programa gratis y de código abierto que convierte una carretera real en una pista para Assetto Corsa: marcas el tramo en el mapa y lo genera con su relieve, curvas y pueblos.">
 <meta property="og:url" content="https://terracorsa.org/">
 <meta property="og:image" content="https://terracorsa.org/img/carretera.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="web.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TerraCorsa","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"0.1.0-beta","license":"https://www.gnu.org/licenses/agpl-3.0.html","url":"https://terracorsa.org/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
-</script>
 </head>
 <body>
-<header class="wrap top">
-  <strong>TerraCorsa</strong>
-  <nav><a href="https://github.com/TerraCorsa-Project/terracorsa">Código</a><a href="en/" lang="en" hreflang="en">English</a></nav>
-</header>
+<header><div class="wrap top">
+  <a class="name" href="./">TerraCorsa</a>
+  <nav><a href="como-funciona/">Cómo funciona</a><a href="pistas/">Carreteras</a><a href="guia/">Guía</a><a href="paises/">Países</a><a href="preguntas/">Preguntas</a><a class="lang" href="en/" lang="en" hreflang="en">English</a></nav>
+</div></header>
 <main>
 <div class="hero">
   <img src="img/carretera.jpg" width="1280" height="720" alt="Carretera de montaña entre pinos, con quitamiedos y paneles de curva, generada por TerraCorsa">
@@ -33,79 +30,44 @@
     <p>Marcas la salida y la meta en un mapa y TerraCorsa construye la pista.</p>
     <div class="actions">
       <a class="btn full" href="https://github.com/TerraCorsa-Project/terracorsa/releases">Descargar la beta</a>
-      <a class="btn" href="https://github.com/TerraCorsa-Project/terracorsa">Ver el código</a>
+      <a class="btn" href="guia/">Cómo empezar</a>
     </div>
   </div>
 </div>
 <div class="wrap">
 <section class="two">
+  <figure><img src="img/capa-mapa.jpg" width="1280" height="720" loading="lazy" alt="Mapa de una carretera de montaña con muchas horquillas"></figure>
   <div>
-    <h2>Qué hace</h2>
-    <p class="lead">Coge datos geográficos abiertos y levanta la carretera, el terreno y lo que hay al lado.</p>
-    <ul>
-      <li>Tramos de rally de A a B, circuitos urbanos y zona libre con todas sus calles.</li>
-      <li>Peralte, puentes, marcas viales, señales, quitamiedos, casas y árboles.</li>
-      <li>Vista previa en 3D e instalación directa en el juego.</li>
-      <li>En España, relieve y foto aérea del IGN y edificios del Catastro. Otros países de Europa y Estados Unidos también usan datos oficiales, en todo o en parte; <a href="https://github.com/TerraCorsa-Project/terracorsa/blob/main/docs/paises.md">mira el tuyo</a>.</li>
-    </ul>
+    <h2>Del mapa al asfalto</h2>
+    <p class="lead">Coge mapas, alturas y fotos aéreas abiertas y levanta la carretera, el monte y los pueblos.</p>
+    <p><a class="more" href="como-funciona/">Cómo funciona</a></p>
   </div>
-  <figure>
-    <img src="img/pueblo.jpg" width="1280" height="720" loading="lazy" alt="Calle de un pueblo de montaña con casas y aceras, generada por TerraCorsa">
-    <figcaption>Las imágenes son del visor de TerraCorsa, no capturas del juego.</figcaption>
-  </figure>
 </section>
-<section class="two">
+<figure class="band"><a href="pistas/"><img src="img/stelvio-17.jpg" width="1280" height="720" loading="lazy" alt="Carretera del Stelvio generada por TerraCorsa, con los Alpes nevados al fondo"></a><figcaption>Passo dello Stelvio, en Italia. Las imágenes son del visor de TerraCorsa, no capturas del juego.</figcaption></figure>
+<section class="two flip">
+  <figure><img src="img/pueblo.jpg" width="1280" height="720" loading="lazy" alt="Calle de un pueblo de montaña con casas y aceras, generada por TerraCorsa"></figure>
   <div>
-    <h2>Tu primer tramo</h2>
-    <ol class="steps">
-      <li>Descarga el archivo de tu sistema, descomprímelo y abre <code>terracorsa-app</code>.</li>
-      <li>Busca un pueblo o un puerto.</li>
-      <li>Marca la salida y la meta. Empieza con 3 a 5 km.</li>
-      <li>Pulsa <b>Instalar en AC</b> y espera: la primera vez descarga los datos de la zona.</li>
-      <li>Abre Assetto Corsa y elige la pista.</li>
-    </ol>
-  </div>
-  <div>
-    <h2>Qué necesita</h2>
-    <p>Windows 10 u 11 o Linux, Assetto Corsa (2014) y 16 GB de RAM recomendados. Con 8 GB no se ha probado.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Pista</th><th>Memoria</th><th>Tiempo</th><th>Tamaño</th></tr></thead>
-      <tbody>
-        <tr><td>Tramo de 2 km</td><td>0,9 GB</td><td>1,8 min</td><td>0,4 GB</td></tr>
-        <tr><td>Tramo de 8 km</td><td>1,9 GB</td><td>3,9 min</td><td>0,9 GB</td></tr>
-        <tr><td>Tramo de 22 km</td><td>2,3 GB</td><td>5,1 min</td><td>1,5 GB</td></tr>
-        <tr><td>Tramo de 39 km</td><td>4,6 GB</td><td>14,2 min</td><td>2,9 GB</td></tr>
-        <tr><td>Zona libre de 13 km²</td><td>2,9 GB</td><td>7,2 min</td><td>2,0 GB</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note">Medido en un Ryzen 5 5500 con 16 GB, en modo Equilibrado y con los datos ya descargados. Es lo que gasta el generador; con la vista previa en 3D la aplicación llegó a 3,9 GB en 22 km. En Linux no hemos probado esta versión. La primera vez tarda bastante más.</p>
+    <h2>Tres maneras de conducir</h2>
+    <ul class="ways"><li><b>Rally</b> de un punto a otro.</li><li><b>Circuito</b> con vueltas por calles reales.</li><li><b>Zona libre</b> con todas las calles abiertas.</li></ul>
+    <p><a class="more" href="pistas/">Ver carreteras generadas</a></p>
   </div>
 </section>
 <section>
-  <h2>Es una beta y se le ven costuras</h2>
-  <p>Los taludes se ven borrosos de cerca, las casas tienen pocas variantes, quedan saltos pequeños en el asfalto y los enlaces complejos pueden salir mal. La <a href="https://github.com/TerraCorsa-Project/terracorsa#qué-no-está-bien-todavía">lista completa</a> está en el proyecto.</p>
-</section>
-<section>
-  <h2>Preguntas honestas</h2>
-  <div class="two">
-    <div><h3>¿Sirve para Assetto Corsa EVO?</h3><p>Todavía no. No hay herramientas oficiales para hacer pistas, y no queremos saltarnos las condiciones del juego. Cuando el estudio las abra, vamos.</p></div>
-    <div><h3>¿Y para Assetto Corsa Rally?</h3><p>Tampoco en esta versión. Tenemos una exportación en pruebas que nadie ha llevado aún al juego. La sacaremos cuando los mods sean oficiales.</p></div>
-    <div><h3>¿Por qué mi país se ve peor?</h3><p>Donde no usamos el relieve y la foto oficiales, tiramos de datos mundiales con mucho menos detalle. Y fuera de España casi nadie ha conducido una pista todavía. Si conoces una fuente abierta, cuéntanosla.</p></div>
-    <div><h3>¿Por qué Windows me avisa al abrirlo?</h3><p>El programa no está firmado: el certificado cuesta dinero. Cada descarga lleva su suma SHA-256 para que la compruebes, y el código está a la vista.</p></div>
-    <div><h3>¿Hay que pagar o registrarse?</h3><p>No. Todo se genera en tu PC. Solo sale a internet para pedir los datos del mapa.</p></div>
-  </div>
+  <h2>Gratis, sin cuenta y en tu PC</h2>
+  <p class="lead">No hay nube ni registro. Solo sale a internet a por los datos del mapa, y el código está a la vista.</p>
+  <p>Es una beta y se le ven costuras: <a href="preguntas/#falta">esto es lo que aún no está bien</a>.</p>
 </section>
 </div>
 <section class="call"><div class="wrap">
-  <h2>Buscamos gente que lo pruebe</h2>
-  <p>Genera la carretera que mejor conozcas, condúcela y cuéntanos qué falla. También hacen falta manos con Rust, texturas y datos de otros países.</p>
+  <h2>¿Qué carretera harías tú?</h2>
+  <p>Genera la que mejor conozcas, condúcela y cuéntanos qué falla.</p>
   <a class="btn full" href="https://github.com/TerraCorsa-Project/terracorsa/issues">Contar cómo te ha ido</a>
 </div></section>
 </main>
-<footer class="wrap">
+<footer><div class="wrap">
+  <p><a href="https://github.com/TerraCorsa-Project/terracorsa">Código</a> · <a href="https://github.com/TerraCorsa-Project/terracorsa/issues">Fallos e ideas</a> · <a href="mailto:hola@terracorsa.org">hola@terracorsa.org</a></p>
   <p>Software libre con licencia AGPL-3.0. Proyecto independiente, sin relación con los autores de Assetto Corsa.</p>
-  <p>Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Relieve y foto aérea © Instituto Geográfico Nacional de España (CC BY 4.0).</p>
-  <p>Los fallos y las ideas, mejor en <a href="https://github.com/TerraCorsa-Project/terracorsa/issues">GitHub</a>. Para lo demás: <a href="mailto:hola@terracorsa.org">hola@terracorsa.org</a>.</p>
-</footer>
+  <p>Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Relieve y foto aérea de España © Instituto Geográfico Nacional (CC BY 4.0).</p>
+</div></footer>
 </body>
 </html>

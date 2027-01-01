@@ -13976,9 +13976,9 @@ ${line}` : line);
     cancelPendingRouteSnap();
     hoveredPoint = -1;
     selectedPoint = -1;
+    state.points = next.map(([lat, lon]) => [lat, lon]);
     if (opts.bbox)
       opts.bbox();
-    state.points = next.map(([lat, lon]) => [lat, lon]);
     state.snappedRouteLatLon = [];
     if (!opts.keepZone) {
       state.preset = "custom";
@@ -42916,7 +42916,7 @@ varying float vHorizonEdge;
       record: false,
       bbox: box ? () => {
         state.bbox = [box[0], box[1], box[2], box[3]];
-      } : undefined,
+      } : recomputeBboxFromPoints,
       fit: true
     });
     for (const warning of route.warnings) {

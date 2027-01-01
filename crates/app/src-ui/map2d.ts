@@ -113,8 +113,9 @@ export function applyRoutePoints(next: LatLon[], opts: RoutePointsOptions = {}):
   cancelPendingRouteSnap();
   hoveredPoint = -1;
   selectedPoint = -1;
-  if (opts.bbox) opts.bbox();
   state.points = next.map(([lat, lon]) => [lat, lon]);
+  // After the list: most callers work the box out from `state.points`.
+  if (opts.bbox) opts.bbox();
   state.snappedRouteLatLon = [];
   if (!opts.keepZone) {
     // A route edited by hand is no longer the preset's: the pill must say so before the zone is

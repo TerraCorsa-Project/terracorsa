@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de TerraCorsa: tu primera carretera en Assetto Corsa</title>
+<meta name="description" content="Cómo descargar TerraCorsa, hacer tu primer tramo paso a paso, qué PC necesita y qué hacer si la pista no aparece en el juego.">
+<link rel="canonical" href="https://terracorsa.org/guia/">
+<link rel="alternate" hreflang="es" href="https://terracorsa.org/guia/">
+<link rel="alternate" hreflang="en" href="https://terracorsa.org/en/guide/">
+<link rel="alternate" hreflang="x-default" href="https://terracorsa.org/en/guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guía de TerraCorsa: tu primera carretera en Assetto Corsa">
+<meta property="og:description" content="Cómo descargar TerraCorsa, hacer tu primer tramo paso a paso, qué PC necesita y qué hacer si la pista no aparece en el juego.">
+<meta property="og:url" content="https://terracorsa.org/guia/">
+<meta property="og:image" content="https://terracorsa.org/img/app.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../web.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="name" href="../">TerraCorsa</a>
+  <nav><a href="../como-funciona/">Cómo funciona</a><a href="../pistas/">Carreteras</a><a href="../guia/" aria-current="page">Guía</a><a href="../paises/">Países</a><a href="../preguntas/">Preguntas</a><a class="lang" href="../en/guide/" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="intro">
+  <h1>Tu primera carretera</h1>
+  <p class="lead">Descargas, marcas dos puntos y conduces. Empieza con 3 a 5 km.</p>
+</div>
+<figure class="wide"><img src="../img/app.jpg" width="1440" height="900" alt="La aplicación de TerraCorsa con un tramo marcado en el mapa"></figure>
+<section class="two">
+  <ol class="steps">
+    <li><a href="https://github.com/TerraCorsa-Project/terracorsa/releases">Descarga</a> el archivo de tu sistema, descomprímelo entero y abre <code>terracorsa-app</code>. No hay instalador.</li>
+    <li>Busca un pueblo o un puerto en la barra de arriba.</li>
+    <li>Marca la salida y la meta. Si no sabes qué elegir, <b>Buscar tramos</b> te propone unos cuantos.</li>
+    <li>Mira la <b>vista previa 3D</b> si quieres ver cómo va quedando.</li>
+    <li>Pulsa <b>Instalar en AC</b> y espera: la primera vez descarga los datos de la zona.</li>
+    <li>Abre Assetto Corsa y elige la pista.</li>
+  </ol>
+  <div>
+    <h2>Consejos</h2>
+    <ul>
+      <li>En <b>Ajustes → Caché y datos</b>, descarga las texturas fotográficas. Es una sola vez y se nota.</li>
+      <li>Windows puede avisar al abrirlo, porque el programa no está firmado: <i>Más información → Ejecutar de todas formas</i>.</li>
+      <li>Custom Shaders Patch no es obligatorio, pero añade lluvia y luces de noche.</li>
+    </ul>
+  </div>
+</section>
+<section class="two">
+  <div>
+    <h2>Qué necesita</h2>
+    <p>Windows 10 u 11 o Linux, Assetto Corsa (2014) y 16 GB de RAM recomendados. Solo lo hemos probado en Windows 11 con 16 GB.</p>
+    <p>Si quieres seguir usando el PC mientras genera, elige el modo <b>Tranquilo</b>. Tarda más, pero la pista es la misma.</p>
+  </div>
+  <div>
+    <div class="scroll"><table>
+      <thead><tr><th>Pista</th><th>Memoria</th><th>Tiempo</th><th>Tamaño</th></tr></thead>
+      <tbody>
+        <tr><td>Tramo de 2 km</td><td>0,9 GB</td><td>1,8 min</td><td>0,4 GB</td></tr>
+        <tr><td>Tramo de 8 km</td><td>1,9 GB</td><td>3,9 min</td><td>0,9 GB</td></tr>
+        <tr><td>Tramo de 22 km</td><td>2,3 GB</td><td>5,1 min</td><td>1,5 GB</td></tr>
+        <tr><td>Tramo de 39 km</td><td>4,6 GB</td><td>14,2 min</td><td>2,9 GB</td></tr>
+        <tr><td>Zona libre de 13 km²</td><td>2,9 GB</td><td>7,2 min</td><td>2,0 GB</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Medido en un Ryzen 5 5500 con 16 GB, en modo Equilibrado y con los datos ya descargados. Es lo que gasta el generador; con la vista previa en 3D la aplicación llegó a 3,9 GB en 22 km. La primera vez tarda bastante más.</p>
+  </div>
+</section>
+<section>
+  <h2>Si algo no va</h2>
+  <div class="rows">
+    <div><h3>La pista no sale en el juego</h3><p>Mira que dentro de <code>content\tracks\tu_pista</code> estén directamente <code>models.ini</code> y las carpetas <code>data</code> y <code>ui</code>, sin otra carpeta repetida en medio.</p></div>
+    <div><h3>No encuentra Assetto Corsa</h3><p>Escribe abajo la ruta de tu carpeta <code>assettocorsa\content\tracks</code> antes de pulsar <b>Instalar en AC</b>.</p></div>
+    <div><h3>Se queda esperando datos</h3><p>Los servicios de mapas públicos a veces van lentos. Lo ya descargado se guarda: si falla, vuelve a intentarlo y sigue donde iba.</p></div>
+    <div><h3>Va muy lento o se queda sin memoria</h3><p>Usa el modo Tranquilo, baja el radio del horizonte en <b>Ajustes → Calidad</b> y prueba un tramo más corto.</p></div>
+  </div>
+  <p class="after">Hay más en <a href="https://github.com/TerraCorsa-Project/terracorsa/blob/main/docs/problemas.md">solución de problemas</a>.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+  <p><a href="https://github.com/TerraCorsa-Project/terracorsa">Código</a> · <a href="https://github.com/TerraCorsa-Project/terracorsa/issues">Fallos e ideas</a> · <a href="mailto:hola@terracorsa.org">hola@terracorsa.org</a></p>
+  <p>Software libre con licencia AGPL-3.0. Proyecto independiente, sin relación con los autores de Assetto Corsa.</p>
+  <p>Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Relieve y foto aérea de España © Instituto Geográfico Nacional (CC BY 4.0).</p>
+</div></footer>
+</body>
+</html>

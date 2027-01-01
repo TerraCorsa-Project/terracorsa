@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How TerraCorsa works: from the map to the track</title>
+<meta name="description" content="Where the data comes from and how TerraCorsa turns it into an Assetto Corsa track, explained with the same place seen in four layers.">
+<link rel="canonical" href="https://terracorsa.org/en/how-it-works/">
+<link rel="alternate" hreflang="es" href="https://terracorsa.org/como-funciona/">
+<link rel="alternate" hreflang="en" href="https://terracorsa.org/en/how-it-works/">
+<link rel="alternate" hreflang="x-default" href="https://terracorsa.org/en/how-it-works/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How TerraCorsa works: from the map to the track">
+<meta property="og:description" content="Where the data comes from and how TerraCorsa turns it into an Assetto Corsa track, explained with the same place seen in four layers.">
+<meta property="og:url" content="https://terracorsa.org/en/how-it-works/">
+<meta property="og:image" content="https://terracorsa.org/img/capa-foto.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../web.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="name" href="../../en/">TerraCorsa</a>
+  <nav><a href="../../en/how-it-works/" aria-current="page">How it works</a><a href="../../en/roads/">Roads</a><a href="../../en/guide/">Guide</a><a href="../../en/countries/">Countries</a><a href="../../en/questions/">Questions</a><a class="lang" href="../../como-funciona/" lang="es" hreflang="es">Español</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="intro">
+  <h1>How it works</h1>
+  <p class="lead">The same piece of the Sa Calobra road, in Mallorca, in four steps.</p>
+</div>
+<div class="layers">
+<section class="step">
+  <img src="../../img/capa-mapa.jpg" width="1280" height="720" alt="OpenStreetMap map showing the hairpins of the road">
+  <div><h2><span class="num">1</span>The map</h2>
+  <p>OpenStreetMap says where the road goes, how wide it is, what it is made of and what is nearby: junctions, bridges, houses, woods and rivers.</p></div>
+</section>
+<section class="step">
+  <img src="../../img/capa-relieve.jpg" width="1280" height="720" loading="lazy" alt="Shaded relief of the same place">
+  <div><h2><span class="num">2</span>The terrain</h2>
+  <p>The ground comes from official height data: in Spain, one point every 5 metres. It gives the climbs and drops, and the steps in the data are smoothed out, because in the car they would be bumps.</p></div>
+</section>
+<section class="step">
+  <img src="../../img/capa-foto.jpg" width="1280" height="720" loading="lazy" alt="Aerial photo of the same place">
+  <div><h2><span class="num">3</span>The aerial photo</h2>
+  <p>It paints the ground in its real colour and helps to tell where the trees are. What the wheels touch does not come from the photo.</p></div>
+</section>
+<section class="step">
+  <img src="../../img/capa-pista.jpg" width="1280" height="720" loading="lazy" alt="The same road turned into a track, seen from the car">
+  <div><h2><span class="num">4</span>The track</h2>
+  <p>Road, shoulder, ditch and hillside are built as one piece, with no gaps. Lines, signs, guard rails, houses and trees go on top.</p></div>
+</section>
+</div>
+<section class="two">
+  <div><h2>And what you do not see</h2>
+  <ul>
+    <li>Grip changes between asphalt, dirt, gravel and grass.</li>
+    <li>Bends outside villages are banked.</li>
+    <li>There is an AI line, TV cameras and an on-screen map.</li>
+    <li>With Custom Shaders Patch, also rain, street lights at night and wind in the trees.</li>
+  </ul></div>
+  <div><h2>It all happens on your PC</h2>
+  <p>The data is downloaded from its source and kept on your disk, so the second time is much faster. Your routes do not go through any server of ours: we have none.</p>
+  <p>A road is shared as a text code. Whoever gets it pastes it and builds the track at home.</p></div>
+</section>
+<section><p>Want the technical detail? See the <a href="https://github.com/TerraCorsa-Project/terracorsa/blob/main/docs/how-it-works.md">long explanation</a> and the <a href="https://github.com/TerraCorsa-Project/terracorsa/blob/main/docs/ARCHITECTURE.md">architecture</a>.</p></section>
+</div>
+</main>
+<footer><div class="wrap">
+  <p><a href="https://github.com/TerraCorsa-Project/terracorsa">Source</a> · <a href="https://github.com/TerraCorsa-Project/terracorsa/issues">Bugs and ideas</a> · <a href="mailto:hola@terracorsa.org">hola@terracorsa.org</a></p>
+  <p>Free software under the AGPL-3.0 licence. Independent project, not related to the authors of Assetto Corsa.</p>
+  <p>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Terrain and aerial photo of Spain © Instituto Geográfico Nacional (CC BY 4.0).</p>
+</div></footer>
+</body>
+</html>

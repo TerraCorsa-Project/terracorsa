@@ -1,9 +1,9 @@
 :root {
   --blue: #17499b; --ink: #1c2126; --soft: #56606b; --page: #f3f4f2; --card: #fff;
-  --line: #d3d7d6; --asphalt: #2a2c2f; --paint: #f6f6f1;
+  --line: #c9cecd; --sign: #17499b; --asphalt: #2a2c2f; --paint: #f6f6f1;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #e6e9ea; --soft: #a3adb5; --page: #17191b; --card: #202326; --line: #363b3f; --asphalt: #0f1011; }
+  :root { --ink: #e6e9ea; --soft: #a3adb5; --page: #17191b; --card: #202326; --line: #3d4347; --sign: #6d9bea; --asphalt: #0f1011; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -11,8 +11,13 @@ a { color: inherit; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid #f0a45a; outline-offset: 3px; }
 .wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
 .top { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; font-size: .95rem; }
-.top strong { letter-spacing: .01em; }
-.top nav { display: flex; gap: 1.25rem; }
+header { border-bottom: 1px solid var(--line); }
+.top { flex-wrap: wrap; align-items: baseline; }
+.top .name { font-weight: 700; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+.top nav a { text-decoration: none; }
+.top nav a:hover, .top nav .lang { text-decoration: underline; }
+.top nav [aria-current] { font-weight: 600; border-bottom: 3px solid var(--sign); }
 
 /* The hero is a direction sign standing over the road. */
 .hero { position: relative; background: var(--asphalt); }
@@ -47,8 +52,57 @@ figcaption, .note { color: var(--soft); font-size: .92rem; margin-top: .5rem; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .call { background: var(--blue); color: #fff; border: 0; }
-.call .btn { margin-top: .5rem; }
-footer { padding-block: 2rem 3rem; color: var(--soft); font-size: .92rem; }
+.call .btn { margin: .5rem .5rem 0 0; }
+
+/* Inner pages. */
+.intro { padding-block: 2.25rem 1.75rem; }
+.intro h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 .5rem; text-wrap: balance; }
+.intro p { margin: 0; }
+/* The centre line of the road, under the title of every inner page. */
+.intro::after { content: ""; display: block; height: 4px; margin-top: 1.75rem; background: repeating-linear-gradient(90deg, var(--ink) 0 2.5rem, transparent 2.5rem 4.5rem); }
+.intro { padding-bottom: 2rem; }
+.intro + section { padding-top: 0; border: 0; }
+.more { font-weight: 600; }
+.more::after { content: " \2192"; }
+.after { margin: 2rem 0 0; }
+.two > figure { align-self: center; }
+@media (min-width: 48rem) { .flip > figure { order: 2; } }
+.wide { margin-bottom: .5rem; }
+.wide img, .step img, .road img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.road { padding-block: 0 3rem; }
+.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.25rem 1.5rem; padding-bottom: 3rem; }
+.layers + section { border-top: 1px solid var(--line); }
+.step { padding: 0; }
+.band img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.band { padding-bottom: 3rem; }
+section.step + section.step, section.road + section.road { border: 0; }
+.step h2, .road h2 { margin: 1.1rem 0 .35rem; }
+.step p, .road p { margin: 0 0 .5rem; }
+.road .place { color: var(--soft); }
+.road .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .75rem; margin-top: .75rem; }
+.code { display: block; overflow-x: auto; white-space: nowrap; padding: .6rem .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; font-size: .88rem; }
+td.si { font-weight: 600; }
+.num { display: inline-block; min-width: 2.1rem; margin-right: .6rem; padding: .05rem .4rem; text-align: center; font-size: 1.15rem; color: #fff; background: var(--blue); border-radius: 5px; box-shadow: inset 0 0 0 2px var(--blue), inset 0 0 0 3.5px #fff; }
+.step img, .road img, .band img, .wide img, .two figure img { border: 1px solid var(--line); }
+
+/* Ruled rows: the subject on the left, the text on the right. */
+.rows > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .35rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.rows > div:last-child { border-bottom: 1px solid var(--line); }
+section.rows { padding-bottom: 0; }
+section.rows > div:last-child { border: 0; border-top: 1px solid var(--line); padding-bottom: 2rem; }
+.rows h3, .rows p { margin: 0; }
+.rows.small > div { padding-block: .7rem; }
+.facts, .ways { list-style: none; padding: 0; margin: 0; }
+.facts { display: flex; flex-wrap: wrap; border-block: 1px solid var(--line); margin: .5rem 0 .9rem; color: var(--soft); }
+.facts li { margin: .5rem 0; padding-inline: 1.1rem; border-left: 1px solid var(--line); }
+.facts li:first-child { padding-left: 0; border: 0; }
+.ways li { display: grid; grid-template-columns: 7rem 1fr; margin: 0; padding-block: .65rem; border-top: 1px solid var(--line); }
+.ways li:last-child { border-bottom: 1px solid var(--line); }
+.ways + p { margin-top: 1.1rem; }
+thead th { border-bottom: 2px solid var(--ink); }
+@media (max-width: 40rem) { .rows > div { grid-template-columns: 1fr; } }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--soft); font-size: .92rem; }
 @media (max-width: 40rem) {
   .hero > img { height: 15rem; }
   .sign { position: static; max-width: none; border-radius: 0; box-shadow: none; padding: 1.5rem 1.25rem; }

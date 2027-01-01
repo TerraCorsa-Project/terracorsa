@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo funciona TerraCorsa: del mapa a la pista</title>
+<meta name="description" content="De dónde salen los datos y cómo TerraCorsa los convierte en una pista de Assetto Corsa, explicado con el mismo sitio visto en cuatro capas.">
+<link rel="canonical" href="https://terracorsa.org/como-funciona/">
+<link rel="alternate" hreflang="es" href="https://terracorsa.org/como-funciona/">
+<link rel="alternate" hreflang="en" href="https://terracorsa.org/en/how-it-works/">
+<link rel="alternate" hreflang="x-default" href="https://terracorsa.org/en/how-it-works/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cómo funciona TerraCorsa: del mapa a la pista">
+<meta property="og:description" content="De dónde salen los datos y cómo TerraCorsa los convierte en una pista de Assetto Corsa, explicado con el mismo sitio visto en cuatro capas.">
+<meta property="og:url" content="https://terracorsa.org/como-funciona/">
+<meta property="og:image" content="https://terracorsa.org/img/capa-foto.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../web.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="name" href="../">TerraCorsa</a>
+  <nav><a href="../como-funciona/" aria-current="page">Cómo funciona</a><a href="../pistas/">Carreteras</a><a href="../guia/">Guía</a><a href="../paises/">Países</a><a href="../preguntas/">Preguntas</a><a class="lang" href="../en/how-it-works/" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="intro">
+  <h1>Cómo funciona</h1>
+  <p class="lead">El mismo trozo de la carretera de Sa Calobra, en Mallorca, en cuatro pasos.</p>
+</div>
+<div class="layers">
+<section class="step">
+  <img src="../img/capa-mapa.jpg" width="1280" height="720" alt="Mapa de OpenStreetMap con las horquillas de la carretera">
+  <div><h2><span class="num">1</span>El mapa</h2>
+  <p>OpenStreetMap dice por dónde va la carretera, lo ancha que es, de qué está hecha y qué hay cerca: cruces, puentes, casas, bosques y ríos.</p></div>
+</section>
+<section class="step">
+  <img src="../img/capa-relieve.jpg" width="1280" height="720" loading="lazy" alt="Relieve sombreado del mismo sitio">
+  <div><h2><span class="num">2</span>El relieve</h2>
+  <p>El terreno sale de datos de altura oficiales: en España, un punto cada 5 metros. Con eso se calculan las cuestas y se suavizan los escalones del dato, que en el coche serían baches.</p></div>
+</section>
+<section class="step">
+  <img src="../img/capa-foto.jpg" width="1280" height="720" loading="lazy" alt="Foto aérea del mismo sitio">
+  <div><h2><span class="num">3</span>La foto aérea</h2>
+  <p>Pinta el suelo con su color real y ayuda a saber dónde hay árboles. Lo que pisan las ruedas no sale de la foto.</p></div>
+</section>
+<section class="step">
+  <img src="../img/capa-pista.jpg" width="1280" height="720" loading="lazy" alt="La misma carretera ya convertida en pista, vista desde el coche">
+  <div><h2><span class="num">4</span>La pista</h2>
+  <p>Carretera, arcén, cuneta y monte se hacen en una sola pieza, sin rendijas. Encima van las líneas, las señales, los quitamiedos, las casas y los árboles.</p></div>
+</section>
+</div>
+<section class="two">
+  <div><h2>Y lo que no se ve</h2>
+  <ul>
+    <li>El agarre cambia entre asfalto, tierra, grava y hierba.</li>
+    <li>Las curvas fuera de los pueblos llevan peralte.</li>
+    <li>Hay trazada para la IA, cámaras de televisión y mapa en pantalla.</li>
+    <li>Con Custom Shaders Patch, también lluvia, farolas encendidas de noche y viento en los árboles.</li>
+  </ul></div>
+  <div><h2>Todo pasa en tu PC</h2>
+  <p>Los datos se descargan de su fuente y se guardan en tu disco, así que la segunda vez va mucho más rápido. Tus rutas no pasan por ningún servidor nuestro: no tenemos.</p>
+  <p>Una carretera se comparte con un código de texto. Quien lo recibe lo pega y genera la pista en su casa.</p></div>
+</section>
+<section><p>¿Quieres el detalle técnico? Está en la <a href="https://github.com/TerraCorsa-Project/terracorsa/blob/main/docs/como-funciona.md">explicación larga</a> y en la <a href="https://github.com/TerraCorsa-Project/terracorsa/blob/main/docs/ARCHITECTURE.md">arquitectura</a>.</p></section>
+</div>
+</main>
+<footer><div class="wrap">
+  <p><a href="https://github.com/TerraCorsa-Project/terracorsa">Código</a> · <a href="https://github.com/TerraCorsa-Project/terracorsa/issues">Fallos e ideas</a> · <a href="mailto:hola@terracorsa.org">hola@terracorsa.org</a></p>
+  <p>Software libre con licencia AGPL-3.0. Proyecto independiente, sin relación con los autores de Assetto Corsa.</p>
+  <p>Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Relieve y foto aérea de España © Instituto Geográfico Nacional (CC BY 4.0).</p>
+</div></footer>
+</body>
+</html>

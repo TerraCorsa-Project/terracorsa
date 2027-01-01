@@ -64,6 +64,7 @@ import {
   markCustomZone,
   moveRoutePoint,
   prunePointsForBox,
+  recomputeBboxFromPoints,
   redrawMapVectors,
   redoLastMapAction,
   removeRoutePoint,
@@ -1060,7 +1061,7 @@ function applySharedCode(text: string): boolean {
     record: false,
     bbox: box ? () => {
       state.bbox = [box[0], box[1], box[2], box[3]];
-    } : undefined,
+    } : recomputeBboxFromPoints, // without a box of its own, the map has to go where the points are
     fit: true,
   });
   for (const warning of route.warnings) {

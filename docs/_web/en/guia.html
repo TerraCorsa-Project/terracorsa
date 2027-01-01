@@ -1,0 +1,60 @@
+menu: Guide
+title: TerraCorsa guide: your first road in Assetto Corsa
+description: How to download TerraCorsa, build your first stage step by step, what PC it needs and what to do if the track does not show up in the game.
+image: app-en.jpg
+
+<div class="wrap">
+<div class="intro">
+  <h1>Your first road</h1>
+  <p class="lead">Download it, mark two points and drive. Begin with 3 to 5 km.</p>
+</div>
+<figure class="wide"><img src="{{root}}img/app-en.jpg" width="1440" height="900" alt="The TerraCorsa app with a stage marked on the map"></figure>
+<section class="two">
+  <ol class="steps">
+    <li><a href="https://github.com/TerraCorsa-Project/terracorsa/releases">Download</a> the file for your system, unzip the whole folder and open <code>terracorsa-app</code>. There is no installer.</li>
+    <li>Search for a village or a mountain pass in the bar at the top.</li>
+    <li>Mark the start and the finish. If you do not know what to pick, <b>Find stages</b> suggests a few.</li>
+    <li>Open the <b>3D preview</b> if you want to see how it is coming out.</li>
+    <li>Press <b>Install in AC</b> and wait: the first time it downloads the data of the area.</li>
+    <li>Open Assetto Corsa and pick the track.</li>
+  </ol>
+  <div>
+    <h2>Tips</h2>
+    <ul>
+      <li>In <b>Settings → Cache &amp; Data</b>, download the photo textures. You do it once, and it shows.</li>
+      <li>Windows may warn you when you open it, because the program is not signed: <i>More info → Run anyway</i>.</li>
+      <li>Custom Shaders Patch is optional, but it adds rain and night lights.</li>
+    </ul>
+  </div>
+</section>
+<section class="two">
+  <div>
+    <h2>What it needs</h2>
+    <p>Windows 10 or 11, or Linux; Assetto Corsa (2014); 16 GB of RAM recommended. We have only tried it on Windows 11 with 16 GB.</p>
+    <p>If you want to keep using the PC while it builds, pick <b>Quiet</b> mode. It takes longer, but the track is the same.</p>
+  </div>
+  <div>
+    <div class="scroll"><table>
+      <thead><tr><th>Track</th><th>Memory</th><th>Time</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr><td>2 km stage</td><td>0.9 GB</td><td>1.8 min</td><td>0.4 GB</td></tr>
+        <tr><td>8 km stage</td><td>1.9 GB</td><td>3.9 min</td><td>0.9 GB</td></tr>
+        <tr><td>22 km stage</td><td>2.3 GB</td><td>5.1 min</td><td>1.5 GB</td></tr>
+        <tr><td>39 km stage</td><td>4.6 GB</td><td>14.2 min</td><td>2.9 GB</td></tr>
+        <tr><td>13 km² free roam</td><td>2.9 GB</td><td>7.2 min</td><td>2.0 GB</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Measured on a Ryzen 5 5500 with 16 GB, in Balanced mode, with the data already downloaded. This is the generator alone; with the 3D preview the app reached 3.9 GB on 22 km. The first time takes much longer.</p>
+  </div>
+</section>
+<section>
+  <h2>If something goes wrong</h2>
+  <div class="rows">
+    <div><h3>The track is not in the game</h3><p>Check that <code>models.ini</code> and the <code>data</code> and <code>ui</code> folders sit directly inside <code>content\tracks\your_track</code>, with no repeated folder in between.</p></div>
+    <div><h3>It cannot find Assetto Corsa</h3><p>Type the path of your <code>assettocorsa\content\tracks</code> folder at the bottom before pressing <b>Install in AC</b>.</p></div>
+    <div><h3>It keeps waiting for data</h3><p>Public map services are slow at times. What is already downloaded is kept: if it fails, try again and it carries on from there.</p></div>
+    <div><h3>It is very slow or runs out of memory</h3><p>Use Quiet mode, lower the horizon radius in <b>Settings → Quality</b> and try a shorter stage.</p></div>
+  </div>
+  <p class="after">There is more in <a href="https://github.com/TerraCorsa-Project/terracorsa/blob/main/docs/troubleshooting.md">troubleshooting</a>.</p>
+</section>
+</div>

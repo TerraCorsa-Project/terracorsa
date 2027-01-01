@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="es" href="{{url_es}}">
+<link rel="alternate" hreflang="en" href="{{url_en}}">
+<link rel="alternate" hreflang="x-default" href="{{url_en}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{image}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{{root}}web.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="name" href="{{page:inicio}}">TerraCorsa</a>
+  <nav>{{menu}}<a class="lang" href="{{other}}" lang="es" hreflang="es">Español</a></nav>
+</div></header>
+<main>
+{{body}}
+</main>
+<footer><div class="wrap">
+  <p><a href="https://github.com/TerraCorsa-Project/terracorsa">Source</a> · <a href="https://github.com/TerraCorsa-Project/terracorsa/issues">Bugs and ideas</a> · <a href="mailto:hola@terracorsa.org">hola@terracorsa.org</a></p>
+  <p>Free software under the AGPL-3.0 licence. Independent project, not related to the authors of Assetto Corsa.</p>
+  <p>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL). Terrain and aerial photo of Spain © Instituto Geográfico Nacional (CC BY 4.0).</p>
+</div></footer>
+</body>
+</html>
